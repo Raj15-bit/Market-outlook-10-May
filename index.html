@@ -1,0 +1,1072 @@
+<!DOCTYPE html><script type="application/json" id="cowork-artifact-meta">
+{
+  "name": "India Macro Morning",
+  "schemaVersion": 1,
+  "description": "Static India macro dashboard. MoSPI-primary data, all sources cited, fully GitHub-Pages compatible (no live backend). Visual-first: tables, heatmaps, trend charts. Key takeaways at the end. Embedded JSON, no fetch() at runtime.",
+  "mcpTools": [],
+  "mcpServerNames": []
+}
+</script>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>India Macro Morning · v16 · 10 May 2026</title>
+<style>
+:root{color-scheme:light;--bg:#f6f7fa;--surface:#fff;--surface-2:#eef1f6;--border:#dde1e8;--text:#0f1724;--text-muted:#566173;--accent:#1d4ed8;--accent-soft:#dbeafe;--pos:#0f5132;--pos-soft:#d1fadf;--pos-strong:#8fc892;--neg:#991b1b;--neg-soft:#fde2e2;--neg-strong:#ea9487;--warn:#854d0e;--warn-soft:#fef3c7;--neu:#3f3f46;--neu-soft:#e5e7eb;--shadow:0 1px 2px rgba(15,20,30,.04),0 4px 14px rgba(15,20,30,.06);--radius:10px;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+[data-theme="dark"]{color-scheme:dark;--bg:#0d1117;--surface:#161b22;--surface-2:#1f2937;--border:#30363d;--text:#e6edf3;--text-muted:#8b949e;--accent:#60a5fa;--accent-soft:#1e3a8a;--pos:#4ade80;--pos-soft:#14532d;--pos-strong:#15803d;--neg:#f87171;--neg-soft:#7f1d1d;--neg-strong:#991b1b;--warn:#facc15;--warn-soft:#78350f;--neu:#cbd5e1;--neu-soft:#334155;--shadow:0 1px 2px rgba(0,0,0,.3),0 4px 14px rgba(0,0,0,.4)}
+*{box-sizing:border-box}html,body{margin:0;padding:0}body{background:var(--bg);color:var(--text);font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1280px;margin:0 auto;padding:14px 18px 36px}
+
+/* HEADER */
+header.head{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:12px 16px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;box-shadow:var(--shadow)}
+header.head h1{margin:0;font-size:17px;font-weight:700}
+header.head .meta{font-size:11px;font-family:var(--mono);color:var(--text-muted);margin-top:3px}
+.controls{display:flex;gap:6px}
+.btn{background:var(--surface-2);border:1px solid var(--border);color:var(--text);padding:5px 11px;border-radius:7px;font-size:11px;cursor:pointer;font-family:var(--mono)}
+.btn:hover{background:var(--accent-soft);border-color:var(--accent)}
+
+/* HERO RIBBON */
+.hero{background:linear-gradient(135deg,var(--accent-soft) 0%,var(--surface) 100%);border:1px solid var(--border);border-radius:var(--radius);padding:14px 18px;margin-bottom:12px}
+.hero-eyebrow{font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:var(--accent);font-weight:700}
+.hero-title{font-size:18px;font-weight:700;margin:4px 0 4px}
+.hero-sub{font-size:12px;color:var(--text-muted);margin-bottom:10px}
+.hero-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+@media(max-width:720px){.hero-stats{grid-template-columns:repeat(2,1fr)}}
+.hero-stat{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:8px 10px}
+.hero-stat .lbl{font-family:var(--mono);font-size:9px;text-transform:uppercase;letter-spacing:.05em;color:var(--text-muted)}
+.hero-stat .val{font-size:18px;font-weight:700;font-family:var(--mono);margin:2px 0}
+.hero-stat .delta{font-size:10px;font-family:var(--mono);font-weight:600;padding:1px 6px;border-radius:3px;display:inline-block}
+.delta.up{color:var(--pos);background:var(--pos-soft)}
+.delta.down{color:var(--neg);background:var(--neg-soft)}
+.delta.flat{color:var(--text-muted);background:var(--surface-2)}
+
+/* TOP TAKEAWAYS */
+.takeaways-top{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:12px 16px;margin-bottom:12px;box-shadow:var(--shadow)}
+.takeaways-top h3{font-size:12px;margin:0 0 8px;text-transform:uppercase;letter-spacing:.06em;color:var(--text-muted);font-weight:700}
+.takeaways-top ul{margin:0;padding-left:16px;font-size:12px}
+.takeaways-top li{margin-bottom:4px;color:var(--text)}
+.takeaways-top li.good{color:var(--text);border-left:2px solid var(--pos);padding-left:8px;list-style:none;margin-left:-16px}
+.takeaways-top li.bad{color:var(--text);border-left:2px solid var(--neg);padding-left:8px;list-style:none;margin-left:-16px}
+.takeaways-top li.neu{color:var(--text);border-left:2px solid var(--text-muted);padding-left:8px;list-style:none;margin-left:-16px}
+.takeaways-top li b{color:var(--text)}
+
+/* LAYER LEGEND */
+.priority-bar{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:12px;font-family:var(--mono);font-size:10px;align-items:center}
+.priority-bar .lbl{color:var(--text-muted);text-transform:uppercase;letter-spacing:.06em;margin-right:4px}
+.tier{padding:2px 7px;border-radius:4px;font-weight:600}
+.tier.t1{background:#dbeafe;color:#1e40af}.tier.t2{background:#dcfce7;color:#166534}.tier.t3{background:#ede9fe;color:#5b21b6}.tier.t4{background:#fef3c7;color:#854d0e}
+[data-theme="dark"] .tier.t1{background:#1e3a8a;color:#bfdbfe}
+[data-theme="dark"] .tier.t2{background:#14532d;color:#bbf7d0}
+[data-theme="dark"] .tier.t3{background:#4c1d95;color:#ddd6fe}
+[data-theme="dark"] .tier.t4{background:#713f12;color:#fde68a}
+
+/* PILLS NAV */
+nav.pills{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:12px}
+nav.pills a{background:var(--surface);border:1px solid var(--border);color:var(--text);font-size:10px;padding:5px 10px;border-radius:999px;text-decoration:none;font-weight:600;font-family:var(--mono)}
+nav.pills a:hover{background:var(--accent-soft);border-color:var(--accent)}
+
+/* SECTIONS */
+section.sec{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);padding:14px 18px;margin-bottom:12px;scroll-margin-top:12px}
+section.sec h2{font-size:12px;margin:0 0 4px;text-transform:uppercase;letter-spacing:.07em;color:var(--text-muted);font-weight:700}
+section.sec .sub{font-size:11px;color:var(--text-muted);margin-bottom:10px;font-family:var(--mono)}
+.notes{font-size:10px;color:var(--text-muted);margin-top:8px;font-family:var(--mono)}
+
+/* CHIPS */
+.chip{font-size:9px;font-family:var(--mono);padding:2px 6px;border-radius:4px;font-weight:700;letter-spacing:.04em;display:inline-block}
+.chip.final{background:#d1fae5;color:#065f46}
+.chip.provisional{background:#e0e7ff;color:#3730a3}
+.chip.flash{background:#dbeafe;color:#1e40af}
+.chip.estimated{background:#fef3c7;color:#854d0e}
+.chip.revised{background:#fce7f3;color:#9d174d}
+.chip.stale{background:#fee2e2;color:#991b1b}
+[data-theme="dark"] .chip.final{background:#064e3b;color:#a7f3d0}
+[data-theme="dark"] .chip.provisional{background:#312e81;color:#c7d2fe}
+[data-theme="dark"] .chip.flash{background:#1e3a8a;color:#bfdbfe}
+[data-theme="dark"] .chip.estimated{background:#713f12;color:#fde68a}
+[data-theme="dark"] .chip.revised{background:#831843;color:#fbcfe8}
+[data-theme="dark"] .chip.stale{background:#7f1d1d;color:#fecaca}
+
+/* SNAP STRIP (snapshot + market stress + nowcast) */
+.strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:6px}
+.snap{background:var(--surface);border:1px solid var(--border);border-radius:7px;padding:8px 10px;min-height:74px;display:flex;flex-direction:column;justify-content:center}
+.snap .lbl{font-family:var(--mono);font-size:9px;text-transform:uppercase;letter-spacing:.05em;color:var(--text-muted)}
+.snap .v{font-size:16px;font-weight:700;font-family:var(--mono);margin-top:2px}
+.snap .dt{font-size:10px;font-family:var(--mono);margin-top:2px}
+.snap .dt.up{color:var(--pos)}.snap .dt.down{color:var(--neg)}.snap .dt.flat{color:var(--text-muted)}
+
+/* NOWCAST CARDS */
+.nc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px}
+.nc-card{padding:10px 12px;background:var(--surface);border:1px solid var(--border);border-radius:8px;border-left:3px solid var(--accent)}
+.nc-card.bad{border-left-color:var(--neg)}
+.nc-card.good{border-left-color:var(--pos)}
+.nc-card.neu{border-left-color:var(--text-muted)}
+.nc-card .lbl{font-family:var(--mono);font-size:9px;text-transform:uppercase;letter-spacing:.06em;color:var(--text-muted)}
+.nc-card .v{font-size:16px;font-weight:700;font-family:var(--mono);margin:2px 0}
+.nc-card .meta{font-size:9px;color:var(--text-muted);font-family:var(--mono)}
+
+/* MACRO PULSE 6-CARD */
+.kpi-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+@media(max-width:1100px){.kpi-grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:640px){.kpi-grid{grid-template-columns:repeat(2,1fr)}}
+.kpi{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:10px 12px;display:flex;flex-direction:column;gap:3px;min-height:140px;border-left:3px solid var(--accent)}
+.kpi.imp-bad{border-left-color:var(--neg);background:rgba(153,27,27,0.04)}
+.kpi.imp-good{border-left-color:var(--pos);background:rgba(15,81,50,0.04)}
+.kpi.imp-neu{border-left-color:var(--text-muted)}
+.kpi .label{font-size:9px;letter-spacing:.06em;text-transform:uppercase;color:var(--text-muted);font-weight:700}
+.kpi .value{font-size:20px;font-weight:700;font-family:var(--mono);margin:2px 0}
+.kpi .delta-pill{font-size:10px;font-weight:600;padding:1px 6px;border-radius:999px;width:fit-content;font-family:var(--mono)}
+.kpi .meta-line{font-size:9px;color:var(--text-muted);margin-top:auto;font-family:var(--mono)}
+
+/* TABLE */
+.tbl-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table.t{border-collapse:collapse;width:100%;font-size:11px;font-family:var(--mono)}
+table.t th,table.t td{padding:6px 8px;border-bottom:1px solid var(--border);text-align:right;white-space:nowrap;vertical-align:top}
+table.t th{background:var(--surface-2);font-weight:700;font-size:10px;text-transform:uppercase;letter-spacing:.05em;color:var(--text-muted);position:sticky;top:0}
+table.t td:first-child,table.t th:first-child{text-align:left;color:var(--text);font-weight:600;max-width:260px;white-space:normal}
+table.t tr:hover td{background:rgba(29,78,216,0.04)}
+[data-theme="dark"] table.t tr:hover td{background:rgba(96,165,250,0.06)}
+table.t .pos{color:var(--pos);font-weight:700}
+table.t .neg{color:var(--neg);font-weight:700}
+table.t .muted{color:var(--text-muted)}
+
+/* HEATMAP */
+.heatmap-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table.heatmap{border-collapse:separate;border-spacing:2px;font-family:var(--mono);font-size:10px;width:100%}
+table.heatmap th,table.heatmap td{border-radius:3px;padding:5px 4px;text-align:center;height:26px;white-space:nowrap;font-size:10px}
+table.heatmap th.month{color:var(--text-muted);font-size:9px;font-weight:700;background:transparent}
+table.heatmap th.row-label,table.heatmap td.row-label{background:var(--surface-2);color:var(--text);font-weight:600;text-align:left;padding-left:6px;font-size:10px;width:160px;min-width:140px;white-space:nowrap}
+table.heatmap td.cell{color:#08111c;font-weight:600;font-family:var(--mono)}
+[data-theme="dark"] table.heatmap td.cell{color:#f0f5ff}
+table.heatmap td.cell.empty{background:var(--surface-2);color:var(--text-muted);font-weight:400}
+
+/* CHART */
+.charts-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:880px){.charts-grid{grid-template-columns:1fr}}
+.chart-box{background:var(--surface-2);border:1px solid var(--border);border-radius:8px;padding:10px;height:300px;position:relative}
+.chart-box h4{font-size:12px;margin:0 0 4px;color:var(--text);font-weight:700}
+.chart-box .axis-note{font-size:9px;font-family:var(--mono);color:var(--text-muted);margin-bottom:4px}
+.chart-box canvas{height:230px!important}
+
+/* INTERPRETATION */
+.intp-grid{display:grid;gap:6px}
+.intp-row{display:grid;grid-template-columns:140px 180px 1fr 1fr 50px;gap:8px;padding:8px 10px;background:var(--surface-2);border:1px solid var(--border);border-radius:6px;font-size:11px;align-items:start}
+@media(max-width:760px){.intp-row{grid-template-columns:1fr}}
+.intp-row .cat{font-weight:700;color:var(--accent);text-transform:uppercase;font-size:9px;letter-spacing:.05em}
+.intp-row .ind{font-weight:700}
+.intp-row .what{color:var(--text)}
+.intp-row .why{color:var(--text-muted);font-style:italic}
+.intp-row .arr{font-size:18px;font-weight:700;text-align:center}
+.intp-row .arr.bad{color:var(--neg)}
+.intp-row .arr.good{color:var(--pos)}
+.intp-row .arr.neu{color:var(--text-muted)}
+
+/* CHANGES PANEL */
+.ch-grid{display:grid;gap:5px}
+.ch-row{display:grid;grid-template-columns:170px 1fr 40px;gap:8px;padding:8px 10px;background:var(--surface-2);border:1px solid var(--border);border-radius:5px;font-size:11px;align-items:center}
+.ch-row .ind{font-weight:700}
+.ch-row .ft{color:var(--text-muted)}
+.ch-row .ar{font-size:16px;font-weight:700;text-align:center}
+.ch-row .ar.up{color:var(--pos)}
+.ch-row .ar.down{color:var(--neg)}
+.ch-row .ar.flat{color:var(--text-muted)}
+
+/* DATA HEALTH */
+.dh-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:6px}
+.dh-card{padding:8px 10px;background:var(--surface);border:1px solid var(--border);border-radius:7px}
+.dh-card.ok{border-left:3px solid var(--pos)}
+.dh-card.fail{border-left:3px solid var(--neg)}
+.dh-card.lag{border-left:3px solid var(--warn)}
+.dh-card.manual{border-left:3px solid #db2777}
+.dh-card .lbl{font-family:var(--mono);font-size:9px;text-transform:uppercase;letter-spacing:.06em;color:var(--text-muted)}
+.dh-card .src{font-size:12px;font-weight:700;margin:2px 0}
+.dh-card .meta{font-size:9px;font-family:var(--mono);color:var(--text-muted)}
+
+/* TAKEAWAYS BOTTOM (LAST) */
+.takeaways-bot{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:8px}
+.tk-card{padding:10px 12px;background:var(--surface-2);border:1px solid var(--border);border-radius:7px;border-left:3px solid var(--accent)}
+.tk-card.good{border-left-color:var(--pos)}
+.tk-card.bad{border-left-color:var(--neg)}
+.tk-card.neu{border-left-color:var(--text-muted)}
+.tk-card .lbl{font-family:var(--mono);font-size:9px;text-transform:uppercase;letter-spacing:.05em;color:var(--text-muted)}
+.tk-card .ttl{font-size:13px;font-weight:700;margin:3px 0;color:var(--text)}
+.tk-card .desc{font-size:10px;color:var(--text-muted);font-family:var(--mono)}
+
+/* AUDIT FLAGS */
+.audit-flag{display:inline-block;padding:1px 5px;border-radius:3px;font-family:var(--mono);font-size:9px;font-weight:700;margin-left:3px}
+.audit-flag.ok{background:#d1fae5;color:#065f46}
+.audit-flag.lag{background:#fef3c7;color:#854d0e}
+.audit-flag.warn{background:#fee2e2;color:#991b1b}
+[data-theme="dark"] .audit-flag.ok{background:#064e3b;color:#a7f3d0}
+[data-theme="dark"] .audit-flag.lag{background:#713f12;color:#fde68a}
+[data-theme="dark"] .audit-flag.warn{background:#7f1d1d;color:#fecaca}
+
+/* LEGEND */
+.legend{display:flex;flex-wrap:wrap;gap:8px;font-size:10px;font-family:var(--mono);color:var(--text-muted);margin-top:6px}
+.legend .swatch{display:inline-block;width:14px;height:11px;border-radius:3px;vertical-align:middle;margin-right:4px}
+
+footer.foot{font-size:10px;color:var(--text-muted);text-align:center;font-family:var(--mono);padding:12px 0 4px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- HEADER -->
+<header class="head">
+  <div>
+    <h1>India Macro Morning · v16</h1>
+    <div class="meta">As of <b>10 May 2026</b> · Static · MoSPI primary · GitHub-Pages compatible · No live API at runtime · All data embedded</div>
+  </div>
+  <div class="controls">
+    <button class="btn" id="btnTheme">☾ Dark</button>
+    <button class="btn" id="btnPrint">⎙ Print</button>
+  </div>
+</header>
+
+<!-- HERO RIBBON -->
+<section class="hero">
+  <div class="hero-eyebrow">India Macro Pulse · 10 May 2026</div>
+  <div class="hero-title">FX reserves down to $690.69 bn · April monthlies confirmed</div>
+  <div class="hero-sub">RBI weekly forex -$7.79 bn WoW (gold -$5.02 bn) · GST Apr at record · UPI volume softened vs Mar (NOT a fresh monthly high) · IIP March slowed to 4.1% · WPI surged to 3.88% (3-yr high) · INR 94.91 (30 Apr) · Equity Apr +4.5% mo · Q3 FY26 GDP 7.82%</div>
+  <div class="hero-stats">
+    <div class="hero-stat"><div class="lbl">CPI Mar 2026 (Prov)</div><div class="val">+3.40%</div><div class="delta down">▲ vs Feb 3.21%</div></div>
+    <div class="hero-stat"><div class="lbl">IIP Mar 2026 (Prov)</div><div class="val">+4.1%</div><div class="delta down">▼ vs Feb 5.2%</div></div>
+    <div class="hero-stat"><div class="lbl">GST Apr 2026 (Final)</div><div class="val">₹2.43 L Cr</div><div class="delta up">▲ +8.7% YoY</div></div>
+    <div class="hero-stat"><div class="lbl">FX wk-1 May 2026</div><div class="val">$690.69 bn</div><div class="delta down">▼ -$7.79 bn WoW</div></div>
+  </div>
+</section>
+
+<!-- TOP KEY TAKEAWAYS -->
+<div class="takeaways-top">
+  <h3>Key takeaways at a glance · 10 May 2026</h3>
+  <ul>
+    <li class="bad"><b>External pressure accelerated:</b> FX reserves $690.69 bn (-$7.79 bn WoW · sharpest weekly fall) · gold component -$5.02 bn · INR 94.91 (30 Apr close, prior cycle)</li>
+    <li class="good"><b>Domestic demand strong:</b> GST Apr ₹2.43 L Cr <b>provisional</b> (+8.7% YoY · highest monthly print to date · CBIC notes "actuals may slightly vary after finalisation") · UPI remained very strong (Apr 22.35 bn / ₹29.03 L Cr · +25%/+21% YoY · daily avg 745 mn vs 730 mn Mar) — but <b>monthly volume + value SOFTENED vs March</b> (Mar was 22.64 bn / ₹29.53 L Cr) so April was <b>NOT</b> a fresh monthly record</li>
+    <li class="bad"><b>Inflation pressure mounting:</b> WPI 3.88% (3-yr high · mineral oils +8.77%) · CPI Apr (12 May release) likely &gt;4% per ICRA · RBI 4% target under pressure</li>
+    <li class="good"><b>Output mixed but expanding:</b> GDP Q3 FY26 +7.82% real (manuf GVA +13.3%) · <b>PMI Mfg Apr 54.7 FINAL</b> (revised down from 55.9 flash) · Services 58.8 final · Composite 58.2 final · IIP Mar +4.1% (5-mo low but positive)</li>
+    <li class="neu"><b>Equity flows split:</b> FII NSE -₹70,135 cr · DII NSE +₹51,063 cr (~73% absorbed NSE-vs-NSE) · NSDL FPI -₹60,847 cr (separate dataset)</li>
+  </ul>
+</div>
+
+<!-- LAYER LEGEND -->
+<div class="priority-bar">
+  <span class="lbl">Source priority:</span>
+  <span class="tier t1">T1 MoSPI · RBI</span>
+  <span class="tier t2">T2 PIB · CBIC · NSE · NSDL · DPIIT</span>
+  <span class="tier t3">T3 IMF · WB · OECD</span>
+  <span class="tier t4">T4 S&amp;P PMI · NPCI media · CMIE</span>
+  <span class="lbl" style="margin-left:auto">Status:</span>
+  <span class="chip final">Final</span>
+  <span class="chip provisional">Provisional</span>
+  <span class="chip flash">Flash</span>
+  <span class="chip estimated">Estimated</span>
+  <span class="chip revised">Revised</span>
+  <span class="chip stale">Stale / Carry</span>
+</div>
+
+<!-- PILLS NAV -->
+<nav class="pills">
+  <a href="#sec-snap">⚡ Snapshot</a>
+  <a href="#sec-pulse">📊 Macro Pulse</a>
+  <a href="#sec-trends">📉 Trend Charts</a>
+  <a href="#sec-iip-heat">🔥 IIP Heatmap</a>
+  <a href="#sec-core">⚒ Core 8 Industries</a>
+  <a href="#sec-gva">🏭 GVA by Industry</a>
+  <a href="#sec-state-cpi">🗺 State CPI</a>
+  <a href="#sec-mega">🧮 Mega Table</a>
+  <a href="#sec-mkt">💹 Markets &amp; Flows</a>
+  <a href="#sec-global">🌍 India vs Global + Nominal GDP 10y</a>
+  <a href="#sec-risk">⚠ Risks</a>
+  <a href="#sec-changed">📰 What changed</a>
+  <a href="#sec-interp">🧠 Interpretation</a>
+  <a href="#sec-tk-bot">🎯 Key Takeaways</a>
+  <a href="#sec-summary">📋 Macro Summary</a>
+  <a href="#sec-rev">🔄 Appendix A · Revisions</a>
+  <a href="#sec-cal">🗓 Appendix B · Calendar</a>
+  <a href="#sec-conf">🩺 Appendix C · Confidence</a>
+</nav>
+
+<!-- 1. SNAPSHOT (preserved) -->
+<section class="sec" id="sec-snap">
+  <h2>1 · Snapshot — all values from MASTER_DATA</h2>
+  <div class="sub">Manual snapshot · Data as of 10 May 2026 · Sources: MoSPI / RBI / CBIC / NSE / NSDL / NPCI / S&amp;P PMI</div>
+  <div class="strip" id="snapStrip"></div>
+</section>
+
+<!-- 4. MACRO PULSE 6 KPI (preserved) -->
+<section class="sec" id="sec-pulse">
+  <h2>4 · Macro pulse — six headline indicators</h2>
+  <div class="sub">Latest official monthly release · MoSPI primary · Direction colour (▲▼) ≠ Impact colour (red/green border)</div>
+  <div class="kpi-grid" id="pulseGrid"></div>
+</section>
+
+<!-- 5. TREND CHARTS (NEW) -->
+<section class="sec" id="sec-trends">
+  <h2>5 · Headline trend charts — CPI · IIP · GDP · FX</h2>
+  <div class="sub">Source: MoSPI eSankhyiki API (full series) + PIB press releases (2026 prints) · Base year per chart · YoY % unless noted</div>
+  <div class="charts-grid">
+    <div class="chart-box"><h4>CPI Inflation · Combined · YoY %</h4><div class="axis-note">X = Calendar month · Y = % YoY · Source: MoSPI + PIB · Base 2012=100 (historical 2024-25) · <b>Base 2024=100</b> for 2026 prints (per MoSPI Mar 2026 release)</div><canvas id="ch-cpi"></canvas></div>
+    <div class="chart-box"><h4>IIP General · YoY %</h4><div class="axis-note">X = Calendar month · Y = % YoY · Source: MoSPI + PIB · Base 2011-12 (rebases 2022-23 May 2026)</div><canvas id="ch-iip"></canvas></div>
+    <div class="chart-box"><h4>GDP Real Growth · Quarterly · YoY %</h4><div class="axis-note">X = Fiscal quarter · Y = % YoY (constant prices) · Source: MoSPI NAS · Base 2022-23</div><canvas id="ch-gdp"></canvas></div>
+    <div class="chart-box"><h4>FX Reserves · USD bn (weekly)</h4><div class="axis-note">X = Week-ended · Y = USD billion · Source: RBI weekly bulletin</div><canvas id="ch-fx"></canvas></div>
+  </div>
+</section>
+
+<!-- 6. IIP HEATMAP — Sub-sectors 6-month time-series -->
+<section class="sec" id="sec-iip-heat">
+  <h2>6 · IIP Manufacturing sub-sectors · last 6 months heatmap</h2>
+  <div class="sub">Source: MoSPI eSankhyiki API · Base 2011-12 · Status: Final · Period: Jul 2025 → Dec 2025 (last 6 months in MoSPI) · Unit: % YoY · Last fetched: 10 May 2026</div>
+  <div class="heatmap-wrap"><table class="heatmap" id="hmIIP"></table></div>
+  <div class="legend">
+    <span><span class="swatch" style="background:#7f1d1d"></span>≤ -10%</span>
+    <span><span class="swatch" style="background:#fee2e2"></span>-10 to -2%</span>
+    <span><span class="swatch" style="background:#fef3c7"></span>-2 to 2%</span>
+    <span><span class="swatch" style="background:#d1fae5"></span>2 to 10%</span>
+    <span><span class="swatch" style="background:#15803d"></span>≥ 10%</span>
+  </div>
+</section>
+
+<!-- 7. CORE 8 INDUSTRIES (preserved) -->
+<section class="sec" id="sec-core">
+  <h2>7 · Eight Core Industries · Mar 2025 → Mar 2026</h2>
+  <div class="sub">ICI = 40.27% of IIP · DPIIT/OEA · Mar 2026: <b>−0.4%</b> (released 20 Apr) · Status: Provisional · Unit: % YoY</div>
+  <div class="heatmap-wrap"><table class="heatmap" id="coreHeat"></table></div>
+</section>
+
+<!-- 8. GVA BY INDUSTRY — last 6 quarters time series -->
+<section class="sec" id="sec-gva">
+  <h2>8 · GVA growth by industry · last 6 quarters heatmap</h2>
+  <div class="sub">Source: MoSPI NAS (eSankhyiki API) · Base 2022-23 · Series: Current · Period: FY25-Q2 → FY26-Q3 (last 6 quarters available) · Unit: % YoY (real / constant prices) · Status: Provisional · Last fetched: 10 May 2026</div>
+  <div class="heatmap-wrap"><table class="heatmap" id="hmGVA"></table></div>
+  <div class="legend">
+    <span><span class="swatch" style="background:#7f1d1d"></span>≤ -10%</span>
+    <span><span class="swatch" style="background:#fed7d7"></span>-10 to -2%</span>
+    <span><span class="swatch" style="background:#fef3c7"></span>-2 to 2%</span>
+    <span><span class="swatch" style="background:#a8db8f"></span>2 to 10%</span>
+    <span><span class="swatch" style="background:#15803d"></span>≥ 10%</span>
+  </div>
+  <div class="notes"><b>Reading:</b> Each row is one industry group · each column is one fiscal quarter · cell colour = real-GVA YoY growth. Manufacturing is the consistent engine (10-13% across all 6 quarters). Agriculture decelerating (5.79% → 1.42%). Total GVA stable around 7-8%.</div>
+</section>
+
+<!-- 9. STATE CPI — 6-month heatmap -->
+<section class="sec" id="sec-state-cpi">
+  <h2>9 · State-level CPI · last 6 months heatmap</h2>
+  <div class="sub">Source: MoSPI eSankhyiki API · Base 2012=100 (data shown for Jul-Dec 2025 finals) · Sector: Combined · Status: Final (F) · Period: Jul 2025 → Dec 2025 · Unit: % YoY · Last fetched: 10 May 2026 · Sorted by Dec 2025 inflation (descending) · <b>NOTE</b>: MoSPI Mar 2026 CPI release moved to <b>Base 2024=100</b> with state/item-wise indices on eSankhyiki — 2026 monthly state values exist on the portal but the MCP wrapper has not yet ingested base-2024 data; next refresh will fetch directly from MoSPI eSankhyiki / PIB.</div>
+  <div class="heatmap-wrap"><table class="heatmap" id="hmStateCPI"></table></div>
+  <div class="legend">
+    <span><span class="swatch" style="background:#7f1d1d"></span>≥ 6% (high)</span>
+    <span><span class="swatch" style="background:#fed7d7"></span>3-6%</span>
+    <span><span class="swatch" style="background:#fef3c7"></span>0-3%</span>
+    <span><span class="swatch" style="background:#a8db8f"></span>-3 to 0% (deflation)</span>
+    <span><span class="swatch" style="background:#15803d"></span>≤ -3% (strong deflation)</span>
+  </div>
+  <div class="notes"><b>Note:</b> Kerala / Lakshadweep / Goa show persistent high inflation across all 6 months. Bihar / Manipur / Madhya Pradesh / Telangana in mild deflation. Inflation is colour-coded inverted (red = high, green = low) because for inflation: lower is better. Granular state-level data lags national headline by ~2 weeks; 2026 state values not yet in MoSPI MCP — Dec 2025 final is the latest.</div>
+</section>
+
+<!-- 10. MEGA HEATMAP — 26 indicators × 8 months -->
+<section class="sec" id="sec-mega">
+  <h2>10 · Macro mega-heatmap · 38 indicators · Oct 2025 → Apr 2026</h2>
+  <div class="sub">Source: MoSPI / RBI / CBIC / NSE / NSDL / NLDC · CEA / FADA · VAHAN / DGCA / Indian Railways / AMFI / DPIIT / S&amp;P Global / NPCI / PPAC · Info Edge · Each row coloured by per-row min-max normalisation with impact-aware direction (rising inflation → soft RED, rising output → soft GREEN) · Soft pastel palette · Last fetched: 10 May 2026</div>
+  <div class="heatmap-wrap"><table class="heatmap" id="hmMega"></table></div>
+  <div class="legend">
+    <span><span class="swatch" style="background:#86d99c"></span>Best in row · Strong positive</span>
+    <span><span class="swatch" style="background:#bce5c4"></span>Above middle</span>
+    <span><span class="swatch" style="background:#e7f3eb"></span>Mid-range / Neutral</span>
+    <span><span class="swatch" style="background:#fcd5d2"></span>Below middle</span>
+    <span><span class="swatch" style="background:#f4a4a3"></span>Worst in row · Strong negative</span>
+    <span style="margin-left:auto"><b>Direction</b>: ↑G = up is good (output / payments / flows) · ↑B = up is bad (inflation / oil / INR / yields / repo)</span>
+  </div>
+  <div class="notes"><b>Reading:</b> Each row has its own min/max — colour shows where each month sits in that row's range. Impact direction is baked in, so <b>green = good for the economy</b>, <b>red = bad for the economy</b> on every row. Empty cell (—) means the data has not been released yet for that month.</div>
+</section>
+
+<!-- 11. MARKETS & FLOWS (preserved) -->
+<section class="sec" id="sec-mkt">
+  <h2>11 · Markets &amp; flows · charts</h2>
+  <div class="sub">FII vs DII (NSE cash net, ₹ Cr) · CPI vs WPI (% YoY) · PMI Mfg/Svc/Comp (score &gt; 50 expansion)</div>
+  <div class="charts-grid">
+    <div class="chart-box"><h4>FII vs DII (NSE cash, ₹ Cr)</h4><div class="axis-note">X = Month · Y = ₹ Crore (net) · Source: NSE daily aggregate</div><canvas id="flowChart"></canvas></div>
+    <div class="chart-box"><h4>CPI vs WPI (% YoY)</h4><div class="axis-note">X = Month · Y = % YoY · Source: MoSPI + DPIIT/OEA</div><canvas id="infChart"></canvas></div>
+  </div>
+  <div class="charts-grid" style="margin-top:10px">
+    <div class="chart-box"><h4>PMI Mfg / Services / Composite</h4><div class="axis-note">X = Month · Y = PMI score (50 = neutral) · Source: S&amp;P Global / HSBC India</div><canvas id="pmiChart"></canvas></div>
+    <div class="chart-box"><h4>Forex Reserves trend (USD bn)</h4><div class="axis-note">X = Week · Y = USD bn · Source: RBI weekly</div><canvas id="fxChart"></canvas></div>
+  </div>
+</section>
+
+<!-- 12. INDIA vs GLOBAL + INDIA NOMINAL GDP 10-YEAR -->
+<section class="sec" id="sec-global">
+  <h2>13 · India vs major economies + India nominal GDP — last 10 years</h2>
+  <div class="sub">Source: MoSPI primary · IMF WEO Apr 2026 + national stats agencies for cross-country · India 10-year nominal series cross-verified across 4 independent sources</div>
+
+  <h4 style="font-size:12px;margin:14px 0 4px;color:var(--text);font-weight:700">A · Real GDP growth — India vs major economies (latest)</h4>
+  <div class="tbl-wrap"><table class="t" id="tbl-global"></table></div>
+  <div class="notes" style="margin-top:6px"><b>Reading:</b> India remains the fastest-growing major economy at 7.82% real Q3 FY26. Cross-country values are calendar-year IMF WEO Apr 2026 estimates.</div>
+
+  <h4 style="font-size:12px;margin:18px 0 4px;color:var(--text);font-weight:700">B · India nominal GDP — last 10 fiscal years (FY16 → FY26)</h4>
+  <div class="sub" style="margin-bottom:6px">Cross-verified across 4 sources: MoSPI press releases (primary) · RBI Handbook of Statistics on Indian Economy · World Bank Open Data (NY.GDP.MKTP.CD) · IMF WEO (NGDPD). Unit: ₹ Lakh Crore (current prices) · USD bn at average annual exchange rate · YoY nominal growth · YoY real growth for context. Status flagged per row. Series-break note shown where rebase applies.</div>
+  <div class="heatmap-wrap"><table class="t" id="tbl-india-nominal"></table></div>
+  <div class="legend" style="margin-top:6px">
+    <span><span class="swatch" style="background:#15803d"></span>≥ 12% nominal growth (strong)</span>
+    <span><span class="swatch" style="background:#a8db8f"></span>8-12%</span>
+    <span><span class="swatch" style="background:#fef3c7"></span>0-8% (slow / pandemic-era)</span>
+    <span><span class="swatch" style="background:#fed7d7"></span>negative</span>
+  </div>
+  <div class="notes"><b>Source priority for India nominal GDP:</b> MoSPI press release (primary) → RBI Handbook of Statistics (cross-check) → World Bank NY.GDP.MKTP.CD (USD conversion at WB rate) → IMF WEO NGDPD (USD conversion at IMF rate). USD differences across sources reflect different exchange-rate / averaging methodologies — they are NOT errors. FY26 first advance estimate (~₹345 L Cr) from MoSPI Jan 2026; revises 29 May 2026. Pre-FY24 = old 2011-12 base; FY24 onwards = new 2022-23 base — series NOT directly comparable across the rebase. FY25 shows both numbers for transparency.</div>
+</section>
+
+<!-- 13. RISK / RED-FLAGS (moved up after India vs Global) -->
+<section class="sec" id="sec-risk">
+  <h2>17 · Risks and red-flags</h2>
+  <div class="sub">Items that should make a reader pause — what could break, what to watch, what is potentially mislabelled</div>
+  <div class="tbl-wrap"><table class="t" id="tbl-risk"></table></div>
+</section>
+
+<!-- 18. WHAT CHANGED (NEW) -->
+<section class="sec" id="sec-changed">
+  <h2>18 · What changed since 3 May 2026</h2>
+  <div class="sub">Compares this build (10 May) against prior build (3 May) — only indicators that moved or were newly released</div>
+  <div class="ch-grid" id="changeRows"></div>
+</section>
+
+<!-- 19. INTERPRETATION (preserved) -->
+<section class="sec" id="sec-interp">
+  <h2>19 · Interpretation · what changed, why it matters, second-order effects</h2>
+  <div class="sub">Reads the data above · Direction arrows (▲▼) show motion · Impact colour shows whether motion is good/bad for the economy</div>
+  <div class="intp-grid" id="intpGrid"></div>
+</section>
+
+<!-- 17. KEY TAKEAWAYS (penultimate) -->
+<section class="sec" id="sec-tk-bot">
+  <h2>17 · Key takeaways (end-of-dashboard summary)</h2>
+  <div class="sub">Five headline reads of the macro picture. Each card = one signal direction.</div>
+  <div class="takeaways-bot" id="takeawaysBot"></div>
+</section>
+
+<!-- LAST · MACRO SUMMARY TABLE -->
+<section class="sec" id="sec-summary">
+  <h2>Macro summary table — full metadata per row</h2>
+  <div class="sub">Source: MoSPI primary · Cross-checked ≥2 sources where confidence:high · Period / Status / Last Updated / Next Release explicit · Master reference table.</div>
+  <div class="tbl-wrap">
+    <table class="t" id="tbl-summary">
+      <thead><tr><th>Indicator</th><th>Latest</th><th>Unit</th><th>Period</th><th>Status</th><th>Prior</th><th>Δ</th><th>Source</th><th>Last updated</th><th>Confidence</th><th>Next release</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+  <div class="notes"><b>Reading:</b> Δ is absolute change vs prior period in the same unit. Status = how the source labels the value (Final / Provisional / Flash / Revised / Estimated). Confidence captures cross-source verification (high = 2+ independent sources). This master table is the single source of truth — every other section above derives from these rows.</div>
+</section>
+
+<!-- BOTTOM-OF-DASHBOARD APPENDIX · Revisions / Calendar / Source Confidence -->
+<section class="sec" id="sec-rev">
+  <h2>Appendix A · Revision tracker — value changes between releases</h2>
+  <div class="sub">Source: MoSPI / DPIIT / RBI press releases · Tracks Provisional → Final → Revised · Identifies series-level rebases vs point revisions</div>
+  <div class="tbl-wrap"><table class="t" id="tbl-rev"></table></div>
+</section>
+
+<section class="sec" id="sec-cal">
+  <h2>Appendix B · Release calendar · Apr-May 2026</h2>
+  <div class="sub">Status: Released / Today / Upcoming / Delayed / Fetch failed (no question marks) · Source per release</div>
+  <div class="tbl-wrap"><table class="t" id="tbl-cal"></table></div>
+</section>
+
+<section class="sec" id="sec-conf">
+  <h2>Appendix C · Source confidence + data health</h2>
+  <div class="sub">Per-indicator: Source / Fetch status / Data freshness / Confidence / Cross-check / Audit flag · <b>Fetch status ≠ Data freshness (A27)</b></div>
+  <div class="dh-grid" id="dhGrid"></div>
+</section>
+
+<footer class="foot">
+  v22 · Static · MoSPI-primary · No runtime API · All data embedded · GitHub-Pages compatible · Built per
+  <code>india-pulse-build-standards.md</code> · Lessons-learned in <code>india-pulse-lessons.md</code> · Audit log in <code>audit-2026-05-10.md</code> · Released 10 May 2026 · v22 corrections: PMI flash→FINAL (Mfg 54.7 / Svc 58.8 / Comp 58.2) · CPI base 2024 · GST provisional · UPI softened-vs-Mar · stale labels for Brent/INR/10Y/peak power/liquidity · auto-weekday calendar · don't-mix-flows discipline
+</footer>
+
+</div>
+
+<!-- ===================== EMBEDDED DATA ===================== -->
+
+<script type="application/json" id="d-snap">
+{"rows":[
+{"l":"Sensex · 30 Apr","v":"76,914","d":"▼ -0.75% session · Apr +4.5% mo","c":"down"},
+{"l":"Nifty 50 · 30 Apr","v":"23,998","d":"▼ -0.74% · just below 24k","c":"down"},
+{"l":"Brent close · 1 May (CARRIED · 9d stale)","v":"$108.17","d":"context only · NOT current 10 May · refetch via ICE next refresh","c":"down"},
+{"l":"Brent stress high (CARRIED)","v":">$120 / ~$126","d":"intraday spike marker · stale","c":"down"},
+{"l":"INR/USD · 30 Apr (CARRIED · 10d stale)","v":"94.91","d":"context only · NOT current 10 May · refetch via RBI ref rate","c":"down"},
+{"l":"FX wk-1 May 2026 (FRESH · 8 May release)","v":"$690.69 bn","d":"▼ -$7.79 bn WoW · gold -$5.02 bn · RBI weekly bulletin","c":"down"},
+{"l":"10Y G-Sec yield (CARRIED · 10d stale)","v":"~7.02%","d":"context only · NOT current · refetch via CCIL/RBI","c":"down"},
+{"l":"Repo rate","v":"5.25%","d":"held neutral · MPC 8 Apr","c":"flat"},
+{"l":"GST Apr 2026 (PROVISIONAL)","v":"₹2.43 L Cr","d":"▲ +8.7% YoY · highest monthly print · CBIC: actuals may slightly vary after finalisation · Source: GST Portal · CBIC · PIB","c":"up"},
+{"l":"GST domestic","v":"₹1.85 L Cr","d":"+4.3% YoY","c":"up"},
+{"l":"GST imports","v":"₹57,580 Cr","d":"▲ +25.8% YoY · import-linked","c":"down"},
+{"l":"UPI Apr txns (softened vs Mar · NOT record)","v":"22.35 bn","d":"+25% YoY · but ▼ -0.29 bn vs Mar (22.64 bn) · daily avg 745 mn (▲ from 730 mn) · NPCI official monthly","c":"up"},
+{"l":"UPI Apr value (softened vs Mar · NOT record)","v":"₹29.03 L Cr","d":"+21% YoY · but ▼ -₹0.50 L Cr vs Mar (₹29.53 L Cr) · NPCI official monthly · cross-check Latestly/Entrackr","c":"up"},
+{"l":"PMI Mfg Apr (FINAL)","v":"54.7","d":"▲ from 53.9 Mar · revised DOWN from 55.9 flash","c":"up"},
+{"l":"PMI Services Apr (FINAL)","v":"58.8","d":"5-mo high · final per S&P Global","c":"up"},
+{"l":"PMI Composite Apr (FINAL)","v":"58.2","d":"final · revised from 58.3 flash","c":"up"},
+{"l":"Core sector Mar","v":"−0.4%","d":"▼ 19-mo low · fert -24.6%","c":"down"},
+{"l":"IIP Mar 2026","v":"+4.1%","d":"▼ -1.1 pp vs Feb · 5-mo low","c":"down"},
+{"l":"CPI Mar 2026 prov","v":"+3.40%","d":"↑ Apr likely >4% per ICRA","c":"up"},
+{"l":"WPI Mar 2026 prov","v":"+3.88%","d":"3-yr high · mineral oils","c":"up"},
+{"l":"Liquidity (CARRIED · 17 Apr · 23d stale)","v":"+₹4.09 L Cr","d":"VRRR ₹2 trn · context only, NOT current 10 May · refetch via RBI money mkt ops","c":"up"},
+{"l":"Bank credit fn-15 Apr","v":"+14.88%","d":"▼ from 15.96% prev fn","c":"flat"},
+{"l":"FII NSE Apr full","v":"−₹70,135 Cr","d":"30 Apr daily -₹8,047 cr","c":"down"},
+{"l":"FPI Apr · NSDL monthly","v":"−₹60,847 Cr","d":"separate dataset · do NOT mix","c":"down"},
+{"l":"DII NSE cash · Apr full","v":"+₹51,063 Cr","d":"NSE-DII / NSE-FII = ~73% absorption (NSE-vs-NSE only · NEVER mix with NSDL FPI)","c":"up"},
+{"l":"Peak power 25 Apr (CARRIED · 15d stale · context only)","v":"256.1 GW","d":"all-time record · solar 21.5% · NOT current 10 May · refetch via NLDC/CEA","c":"up"}
+]}
+</script>
+
+<script type="application/json" id="d-summary">
+{"rows":[
+{"name":"CPI Inflation (Combined · Base 2024=100)","latest":3.40,"unit":"% YoY","period":"Mar 2026","status":"Provisional","prior":3.21,"prior_period":"Feb 2026","delta":0.19,"delta_unit":"pp","source":"MoSPI / PIB CPI press release · Base 2024=100","updated":"13 Apr 2026","conf":"high","next":"12 May 2026 (Apr)"},
+{"name":"WPI Inflation","latest":3.88,"unit":"% YoY","period":"Mar 2026","status":"Provisional","prior":2.13,"prior_period":"Feb 2026","delta":1.75,"delta_unit":"pp","source":"DPIIT/OEA · PIB","updated":"15 Apr 2026","conf":"high","next":"14 May 2026 (Apr)"},
+{"name":"IIP General","latest":4.1,"unit":"% YoY","period":"Mar 2026","status":"Provisional","prior":5.2,"prior_period":"Feb 2026","delta":-1.1,"delta_unit":"pp","source":"MoSPI / PIB","updated":"28 Apr 2026","conf":"high","next":"28 May 2026 (Apr · NEW base 2022-23)"},
+{"name":"GDP Real (Q3)","latest":7.82,"unit":"% YoY (real)","period":"Q3 FY26","status":"Provisional","prior":8.41,"prior_period":"Q2 FY26","delta":-0.59,"delta_unit":"pp","source":"MoSPI NAS · base 2022-23","updated":"27 Feb 2026","conf":"high","next":"29 May 2026 (Q4 + FY26)"},
+{"name":"Eight Core Industries","latest":-0.4,"unit":"% YoY","period":"Mar 2026","status":"Provisional","prior":2.3,"prior_period":"Feb 2026","delta":-2.7,"delta_unit":"pp","source":"DPIIT/OEA","updated":"20 Apr 2026","conf":"high","next":"31 May 2026 (Apr)"},
+{"name":"Unemployment (15+ Combined)","latest":5.1,"unit":"%","period":"Mar 2026","status":"Final","prior":4.9,"prior_period":"Feb 2026","delta":0.2,"delta_unit":"pp","source":"MoSPI PLFS","updated":"15 Apr 2026","conf":"high","next":"~25 May 2026 (Apr)"},
+{"name":"Forex Reserves","latest":690.69,"unit":"USD bn","period":"wk-1 May 2026","status":"Final","prior":698.49,"prior_period":"wk-24 Apr","delta":-7.79,"delta_unit":"bn","source":"RBI weekly","updated":"8 May 2026","conf":"high","next":"~16 May 2026 (wk-8 May)"},
+{"name":"GST Collections (Provisional · CBIC release)","latest":2.43,"unit":"₹ L Cr","period":"Apr 2026","status":"Provisional","prior":2.37,"prior_period":"Mar 2026","delta":0.06,"delta_unit":"L Cr","source":"GST Portal · CBIC press release · PIB","updated":"1 May 2026","conf":"high","next":"1 Jun 2026 (May)"},
+{"name":"UPI Volume (softened vs Mar · NOT record)","latest":22.35,"unit":"bn txns","period":"Apr 2026","status":"Provisional · NPCI monthly","prior":22.64,"prior_period":"Mar 2026 (record)","delta":-0.29,"delta_unit":"bn","source":"NPCI official monthly · cross-check media (Latestly/Entrackr)","updated":"2 May 2026","conf":"high","next":"~7 Jun 2026 (May)"},
+{"name":"UPI Value (softened vs Mar · NOT record)","latest":29.03,"unit":"₹ L Cr","period":"Apr 2026","status":"Provisional · NPCI monthly","prior":29.53,"prior_period":"Mar 2026 (record)","delta":-0.50,"delta_unit":"L Cr","source":"NPCI official monthly · cross-check media","updated":"2 May 2026","conf":"high","next":"~7 Jun 2026 (May)"},
+{"name":"PMI Manufacturing (FINAL · revised down)","latest":54.7,"unit":"score","period":"Apr 2026","status":"Final","prior":53.9,"prior_period":"Mar 2026","delta":0.8,"delta_unit":"pts","source":"S&P Global / HSBC official PMI release","updated":"2 May 2026","conf":"high","next":"~2 Jun 2026 (May flash)"},
+{"name":"PMI Services (FINAL)","latest":58.8,"unit":"score","period":"Apr 2026","status":"Final","prior":57.5,"prior_period":"Mar 2026","delta":1.3,"delta_unit":"pts","source":"S&P Global / HSBC official PMI release","updated":"6 May 2026","conf":"high","next":"~5 Jun 2026 (May flash)"},
+{"name":"PMI Composite (FINAL)","latest":58.2,"unit":"score","period":"Apr 2026","status":"Final","prior":57.0,"prior_period":"Mar 2026","delta":1.2,"delta_unit":"pts","source":"S&P Global / HSBC official PMI release","updated":"6 May 2026","conf":"high","next":"~5 Jun 2026 (May flash)"},
+{"name":"FII NSE Cash (Apr month)","latest":-70135,"unit":"₹ Cr (net)","period":"Apr 2026","status":"Final","prior":-114000,"prior_period":"Mar 2026","delta":43865,"delta_unit":"Cr","source":"NSE daily aggregate","updated":"30 Apr 2026","conf":"high","next":"daily 06:00 IST"},
+{"name":"DII NSE Cash (Apr month)","latest":51063,"unit":"₹ Cr (net)","period":"Apr 2026","status":"Final","prior":128000,"prior_period":"Mar 2026","delta":-76937,"delta_unit":"Cr","source":"NSE daily aggregate","updated":"30 Apr 2026","conf":"high","next":"daily 06:00 IST"},
+{"name":"NSDL FPI Equity","latest":-60847,"unit":"₹ Cr","period":"Apr 2026","status":"Final","prior":-117000,"prior_period":"Mar 2026","delta":56153,"delta_unit":"Cr","source":"NSDL bulletin","updated":"2 May 2026","conf":"high","next":"~5 Jun 2026 (May)"},
+{"name":"Bank Credit YoY","latest":14.88,"unit":"% YoY","period":"fn-15 Apr 2026","status":"Final","prior":15.96,"prior_period":"fn-31 Mar","delta":-1.08,"delta_unit":"pp","source":"RBI fortnightly H.3","updated":"~25 Apr 2026","conf":"high","next":"~9 May 2026 (fn-30 Apr)"},
+{"name":"Peak Power Demand (CARRIED · 15-day stale)","latest":256.1,"unit":"GW","period":"25 Apr 2026 · 15:38 hrs (carried · stale by 15 days · context only, not current)","status":"Stale · carry-forward","prior":243,"prior_period":"prior peak","delta":13.1,"delta_unit":"GW","source":"Grid India / NLDC · CEA · PIB","updated":"25 Apr 2026 (last verified)","conf":"low","next":"daily · refetch in next refresh"}
+]}
+</script>
+
+<script type="application/json" id="d-pulse">
+{"rows":[
+{"k":"cpi","label":"CPI Inflation","value":"+3.40%","delta":"▲ +0.19 pp vs Feb (3.21%)","layer":"Mar 2026","src":"MoSPI / PIB · 13 Apr","status":"provisional","conf":"high","impact":"bad"},
+{"k":"wpi","label":"WPI YoY","value":"+3.88%","delta":"▲ +1.75 pp vs Feb (2.13%)","layer":"Mar 2026","src":"DPIIT/OEA · 15 Apr","status":"provisional","conf":"high","impact":"bad"},
+{"k":"iip","label":"IIP General YoY","value":"+4.1%","delta":"▼ -1.1 pp vs Feb (5.2%)","layer":"Mar 2026","src":"MoSPI · 28 Apr","status":"provisional","conf":"high","impact":"good"},
+{"k":"gdp","label":"GDP Real (calc)","value":"+7.82%","delta":"▼ -0.59 pp vs Q2 (8.41%)","layer":"Q3 FY26","src":"NAS · MoSPI · base 2022-23","status":"provisional","conf":"high","impact":"good"},
+{"k":"ur","label":"Unemployment Rate","value":"5.1%","delta":"▲ +0.2 pp · urban 6.8 / rural 4.3","layer":"Mar 2026","src":"PLFS Monthly","status":"final","conf":"high","impact":"bad"},
+{"k":"fx","label":"Forex Reserves · weekly","value":"$690.69 bn","delta":"▼ -$7.79 bn WoW · gold -$5.02 bn","layer":"wk-1 May 2026","src":"RBI weekly · 8 May","status":"final","conf":"high","impact":"bad"}
+]}
+</script>
+
+<script type="application/json" id="d-cpi-trend">
+{"labels":["2024-01","2024-04","2024-07","2024-10","2025-01","2025-04","2025-07","2025-10","2026-01","2026-02","2026-03"],"values":[5.10,4.83,3.60,6.21,4.26,3.16,1.61,0.25,2.75,3.21,3.40]}
+</script>
+
+<script type="application/json" id="d-iip-trend">
+{"labels":["2025-10","2025-11","2025-12","2026-01","2026-02","2026-03"],"values":[3.5,5.2,8.0,5.1,5.2,4.1]}
+</script>
+
+<script type="application/json" id="d-gdp-trend">
+{"labels":["FY24-Q1","FY24-Q2","FY24-Q3","FY24-Q4","FY25-Q1","FY25-Q2","FY25-Q3","FY25-Q4","FY26-Q1","FY26-Q2","FY26-Q3"],"values":[6.6,7.6,7.1,7.5,7.5,6.6,7.4,7.0,6.72,8.41,7.82]}
+</script>
+
+<script type="application/json" id="d-fx-trend">
+{"labels":["wk-Jan","wk-Feb peak","wk-12 Mar","wk-19 Mar","wk-3 Apr","wk-17 Apr","wk-24 Apr","wk-1 May"],"values":[682,728.49,684,676,687,703.30,698.49,690.69]}
+</script>
+
+<script type="application/json" id="d-iip-heat">
+{"months":["Jul-25","Aug-25","Sep-25","Oct-25","Nov-25","Dec-25"],
+"rows":[
+{"name":"Mining (sectoral)","d":[-7.2,6.0,-0.4,-1.8,5.8,6.9]},
+{"name":"Manufacturing (overall)","d":[null,3.8,5.6,2.0,8.5,8.4]},
+{"name":"Electricity (sectoral)","d":[null,4.1,3.1,-6.9,-1.5,6.3]},
+{"name":"Food Products","d":[-1.0,-4.8,-1.8,-7.7,7.4,8.8]},
+{"name":"Beverages","d":[-6.9,-0.5,-1.4,-2.7,-2.2,-1.3]},
+{"name":"Tobacco Products","d":[10.3,23.4,2.1,-4.6,15.3,18.6]},
+{"name":"Textiles","d":[-1.6,-1.5,1.3,-4.1,3.6,-2.7]},
+{"name":"Wearing Apparel","d":[0.9,-5.3,-3.0,-13.8,-4.5,-8.1]},
+{"name":"Leather & Related","d":[-3.3,-9.3,1.5,-16.1,0.9,-1.3]},
+{"name":"Wood & Wood Products","d":[17.2,5.1,14.1,3.5,17.4,4.3]},
+{"name":"Paper & Paper Products","d":[-2.8,-3.1,-3.4,-2.3,4.0,7.0]},
+{"name":"Printing & Recorded Media","d":[-10.2,-16.3,-4.1,-5.0,-8.5,5.7]},
+{"name":"Coke & Refined Petroleum","d":[0.7,5.4,0.2,6.2,0.4,-0.4]},
+{"name":"Chemicals & Chemical Products","d":[-0.7,-1.9,-0.1,-3.2,6.3,1.5]},
+{"name":"Pharmaceuticals","d":[3.5,-9.2,1.8,-3.3,10.9,10.2]},
+{"name":"Rubber & Plastics","d":[-2.7,-3.7,-3.9,-4.5,-0.6,5.1]},
+{"name":"Other Non-metallic Mineral","d":[9.5,2.9,4.1,3.7,12.7,12.3]},
+{"name":"Basic Metals","d":[14.1,12.2,12.7,8.6,11.3,13.3]},
+{"name":"Fabricated Metal Products","d":[9.4,8.7,7.8,-4.4,11.6,8.3]},
+{"name":"Computer & Electronic Optical","d":[4.7,1.4,7.0,9.0,15.2,35.7]},
+{"name":"Electrical Equipment","d":[14.3,11.4,29.0,4.0,16.7,-11.2]},
+{"name":"Machinery N.e.c.","d":[6.2,-0.3,3.2,0.0,7.6,7.7]},
+{"name":"Motor Vehicles","d":[null,9.8,15.1,5.1,11.8,33.5]},
+{"name":"Other Transport Equipment","d":[null,10.5,2.0,2.7,17.8,25.1]},
+{"name":"Furniture","d":[null,-3.1,-4.4,8.0,13.2,0.7]}
+]}
+</script>
+
+<script type="application/json" id="d-core">
+{"months":["Mar-25","Apr-25","May-25","Jun-25","Jul-25","Aug-25","Sep-25","Oct-25","Nov-25","Dec-25","Jan-26","Feb-26","Mar-26"],"rows":[
+{"n":"Overall","w":"100","d":[4.5,1.0,1.2,2.2,3.7,6.5,3.3,-0.1,2.1,4.7,4.7,2.3,-0.4]},
+{"n":"Coal","w":"10.33","d":[1.6,3.5,2.8,-6.8,-12.3,11.4,-1.2,-8.5,2.1,3.6,3.1,2.3,-4.0]},
+{"n":"Crude Oil","w":"8.98","d":[-1.9,-2.8,-1.8,-1.2,-1.3,2.4,-1.3,-1.2,-3.2,-5.6,-5.8,-5.2,-5.7]},
+{"n":"Nat. Gas","w":"6.88","d":[-12.7,-0.9,-3.6,-2.8,-3.2,-2.2,-3.8,-5.0,-2.5,-4.4,-5.0,-5.0,6.4]},
+{"n":"Refinery","w":"28.04","d":[0.2,-4.5,1.1,3.4,-1.1,3.0,-3.7,4.6,-0.9,-1.0,0.0,-1.0,0.1]},
+{"n":"Fertilizers","w":"2.63","d":[8.8,-4.2,-5.9,-1.2,2.0,4.6,1.6,7.4,5.6,4.1,3.7,3.4,-24.6]},
+{"n":"Steel","w":"17.92","d":[8.7,4.4,7.4,9.7,16.6,13.6,14.4,5.9,6.7,10.1,11.5,7.2,2.2]},
+{"n":"Cement","w":"5.37","d":[12.2,6.3,9.7,8.2,11.6,5.4,5.0,5.2,14.6,13.7,11.3,9.3,4.0]},
+{"n":"Electricity","w":"19.85","d":[7.5,1.7,-4.7,-1.2,3.7,4.1,3.1,-6.9,-1.5,6.3,5.2,0.5,-0.5]}
+]}
+</script>
+
+<script type="application/json" id="d-gva">
+{"quarters":["FY25-Q2","FY25-Q3","FY25-Q4","FY26-Q1","FY26-Q2","FY26-Q3"],
+"rows":[
+{"industry":"Agriculture, Livestock, Forestry, Fishing","d":[4.11,5.79,3.77,4.21,2.34,1.42]},
+{"industry":"Mining and Quarrying","d":[8.35,13.12,12.89,4.49,6.07,4.70]},
+{"industry":"Manufacturing","d":[4.93,10.78,11.84,10.55,13.19,13.30]},
+{"industry":"Electricity, Gas, Water, Utilities","d":[-0.23,0.58,2.06,-1.89,3.87,1.54]},
+{"industry":"Construction","d":[6.13,6.40,7.98,5.41,8.74,6.57]},
+{"industry":"Trade, Hotels, Transport, Comm.","d":[6.59,6.67,6.33,9.35,10.40,11.02]},
+{"industry":"Financial, Real Estate, Professional","d":[10.00,11.14,8.81,8.78,9.88,11.23]},
+{"industry":"Public Admin., Defence, Other","d":[5.99,4.38,3.16,4.29,6.89,4.51]},
+{"industry":"TOTAL Gross Value Added","d":[6.54,7.81,7.12,6.98,8.64,7.82]}
+]}
+</script>
+
+<script type="application/json" id="d-state-cpi">
+{"months":["Jul-25","Aug-25","Sep-25","Oct-25","Nov-25","Dec-25"],
+"rows":[
+{"state":"Kerala","d":[8.94,9.04,8.85,8.56,8.27,9.49]},
+{"state":"Lakshadweep","d":[4.47,6.25,7.29,7.51,8.31,7.02]},
+{"state":"Goa","d":[6.12,4.00,3.82,3.41,3.24,3.56]},
+{"state":"Karnataka","d":[2.73,3.87,3.18,2.34,2.69,2.99]},
+{"state":"Andhra Pradesh","d":[0.50,1.93,1.31,0.25,1.44,2.71]},
+{"state":"Tamil Nadu","d":[2.11,2.93,2.52,1.29,2.08,2.62]},
+{"state":"Nagaland","d":[2.76,2.64,2.89,2.67,2.61,2.50]},
+{"state":"Jammu & Kashmir","d":[3.77,3.75,4.23,2.95,2.31,2.31]},
+{"state":"Puducherry","d":[2.83,2.99,2.26,1.09,1.98,2.47]},
+{"state":"Daman & Diu","d":[3.25,3.01,1.59,0.05,0.71,2.09]},
+{"state":"Mizoram","d":[2.91,2.48,2.05,1.66,1.71,2.08]},
+{"state":"Punjab","d":[3.53,3.51,3.11,1.86,1.65,1.82]},
+{"state":"Telangana","d":[-0.44,0.94,-0.15,-1.16,-0.10,1.77]},
+{"state":"Maharashtra","d":[2.34,2.39,1.53,0.89,1.04,1.62]},
+{"state":"Gujarat","d":[1.56,1.24,0.59,-0.58,0.53,1.33]},
+{"state":"All India","d":[1.61,2.07,1.44,0.25,0.71,1.33]},
+{"state":"Delhi","d":[0.52,0.80,0.57,-0.28,0.34,1.17]},
+{"state":"Himachal Pradesh","d":[2.21,2.75,2.74,1.24,0.92,1.09]},
+{"state":"Jharkhand","d":[2.06,2.62,1.36,-0.51,-0.26,1.09]},
+{"state":"West Bengal","d":[0.81,2.03,1.82,0.45,0.50,1.06]},
+{"state":"Sikkim","d":[0.91,1.57,1.46,0.45,0.80,1.00]},
+{"state":"Andaman & Nicobar","d":[0.00,2.69,3.11,3.61,2.34,0.70]},
+{"state":"Uttarakhand","d":[1.73,2.90,1.94,0.88,0.67,0.67]},
+{"state":"Chandigarh","d":[2.24,2.00,2.44,0.22,0.33,0.55]},
+{"state":"Rajasthan","d":[0.89,0.99,0.31,-0.87,-0.41,0.31]},
+{"state":"Chhattisgarh","d":[1.79,1.77,0.64,-1.20,-0.83,0.32]},
+{"state":"Dadra & Nagar Haveli","d":[-0.27,0.11,-0.32,-1.06,-0.79,0.16]},
+{"state":"Haryana","d":[1.61,2.29,1.14,-0.51,-0.26,-0.10]},
+{"state":"Madhya Pradesh","d":[0.78,1.24,0.10,-1.62,-1.06,-0.25]},
+{"state":"Meghalaya","d":[1.40,1.12,1.22,0.06,-0.17,-0.33]},
+{"state":"Uttar Pradesh","d":[0.05,0.26,-0.66,-1.71,-1.06,-0.66]},
+{"state":"Tripura","d":[1.25,-1.40,0.47,-2.92,-0.65,-0.84]},
+{"state":"Odisha","d":[-0.25,-0.55,0.20,-1.39,-1.24,-0.99]},
+{"state":"Assam","d":[-0.61,-0.66,-0.61,-1.55,-0.85,-1.20]},
+{"state":"Bihar","d":[-0.10,0.52,-0.51,-1.97,-1.67,-1.37]},
+{"state":"Manipur","d":[1.61,0.47,-1.01,-2.34,-4.22,-4.23]}
+]}
+</script>
+
+<script type="application/json" id="d-mega">
+{"months":["Oct-25","Nov-25","Dec-25","Jan-26","Feb-26","Mar-26","Apr-26 Off","Apr-26 NowCast"],"rows":[
+{"c":"activity","n":"Naukri Job Index","d":[2480,3001,3001,2637,3233,2858,null,3045],"src":"Info Edge","imp":"up=good","arr":"↑G"},
+{"c":"activity","n":"Vehicle Retail Sales (mn units)","d":[4.02,3.30,2.03,2.72,2.36,2.69,null,null],"src":"FADA","imp":"up=good","arr":"↑G"},
+{"c":"activity","n":"PV Retail Sales (mn units)","d":[0.56,0.39,0.38,0.51,0.39,0.44,null,null],"src":"FADA","imp":"up=good","arr":"↑G"},
+{"c":"activity","n":"EV Registrations (mn units)","d":[0.24,0.22,0.20,0.22,0.19,0.28,null,null],"src":"VAHAN","imp":"up=good","arr":"↑G"},
+{"c":"activity","n":"2-wheelers Retail (mn units)","d":[3.15,2.55,1.32,1.85,1.87,1.95,null,null],"src":"FADA","imp":"up=good","arr":"↑G"},
+{"c":"activity","n":"Domestic air traffic (mn pax)","d":[14.3,15.5,16.7,15.25,14.25,null,null,null],"src":"DGCA","imp":"up=good","arr":"↑G"},
+{"c":"activity","n":"Rail freight (MT, month)","d":[133.9,135.7,null,null,137.7,null,null,null],"src":"Indian Railways","imp":"up=good","arr":"↑G"},
+{"c":"activity","n":"Electricity consumption (BU)","d":[132.0,123.4,138.4,142.7,133.0,149.0,null,null],"src":"CEA monthly","imp":"up=good","arr":"↑G"},
+{"c":"activity","n":"Peak power demand (GW · monthly)","d":[226,215,222,245.4,244,238.4,null,256.1],"src":"NLDC / CEA / PIB","imp":"up=good","arr":"↑G"},
+{"c":"activity","n":"Cement production growth (% YoY)","d":[5.2,14.6,13.5,11.3,9.3,4.0,null,null],"src":"DPIIT/Core","imp":"up=good","arr":"↑G"},
+{"c":"activity","n":"Steel production growth (% YoY)","d":[5.9,6.7,10.1,11.5,7.2,2.2,null,null],"src":"DPIIT/Core","imp":"up=good","arr":"↑G"},
+{"c":"activity","n":"Eight Core ICI (% YoY)","d":[-0.1,2.1,4.7,4.7,2.3,-0.4,null,null],"src":"DPIIT/OEA","imp":"up=good","arr":"↑G"},
+{"c":"activity","n":"IIP General (% YoY)","d":[3.5,5.2,8.0,5.1,5.2,4.1,null,null],"src":"MoSPI","imp":"up=good","arr":"↑G"},
+{"c":"activity","n":"PMI Manufacturing (FINAL)","d":[59.2,56.6,55.0,55.4,56.9,53.9,54.7,null],"src":"S&P Global · HSBC","imp":"up=good","arr":"↑G"},
+{"c":"activity","n":"PMI Services (FINAL)","d":[58.9,59.8,58.0,58.5,58.1,57.5,58.8,null],"src":"S&P Global · HSBC","imp":"up=good","arr":"↑G"},
+{"c":"activity","n":"PMI Composite (FINAL)","d":[59.4,59.6,58.6,58.7,57.8,57.0,58.2,null],"src":"S&P Global · HSBC","imp":"up=good","arr":"↑G"},
+{"c":"banking","n":"Monthly GST collection (₹ bn)","d":[1959.36,1702.76,1745.50,1933.84,1836.09,2000.64,2427.02,null],"src":"CBIC","imp":"up=good","arr":"↑G"},
+{"c":"banking","n":"Bank credit growth (% YoY)","d":[11.3,11.5,14.5,14.6,14.5,16.08,null,14.88],"src":"RBI","imp":"up=good","arr":"↑G"},
+{"c":"banking","n":"Unsecured Loan Growth (% YoY)","d":[12.0,9.20,10.0,14.9,null,null,null,null],"src":"RBI","imp":"up=good","arr":"↑G"},
+{"c":"banking","n":"Demand Deposit Growth (% YoY)","d":[20.8,16.2,26.3,18.3,11.9,10.8,null,null],"src":"RBI","imp":"up=good","arr":"↑G"},
+{"c":"banking","n":"Net system liquidity (₹ Cr, mo-avg)","d":[108786,145429,17335,146351,253000,-65900,null,409000],"src":"RBI","imp":"up=good","arr":"↑G"},
+{"c":"banking","n":"Repo rate (% · MPC decision)","d":[5.50,5.50,5.25,5.25,5.25,5.25,5.25,null],"src":"RBI MPC","imp":"up=bad","arr":"↑B"},
+{"c":"banking","n":"10Y G-Sec yield (%)","d":[6.52,6.52,6.57,6.65,6.70,6.73,null,7.02],"src":"RBI/CCIL","imp":"up=bad","arr":"↑B"},
+{"c":"flows","n":"DII Net Equity Inflow (₹ Cr)","d":[52794,77084,79620,69221,38423,128000,null,51063],"src":"NSE","imp":"up=good","arr":"↑G"},
+{"c":"flows","n":"FII Net Equity Inflow (₹ Cr)","d":[-2347,-17500,-34350,-41435,22615,-114000,null,-70135],"src":"NSE","imp":"up=good","arr":"↑G"},
+{"c":"flows","n":"Net FDI Inflow (US$ mn)","d":[-1668,-446,null,null,null,null,null,null],"src":"RBI BoP","imp":"up=good","arr":"↑G"},
+{"c":"flows","n":"FPI NSDL equity (₹ Cr)","d":[null,null,null,null,null,null,null,-60847],"src":"NSDL","imp":"up=good","arr":"↑G"},
+{"c":"flows","n":"SIP inflows (₹ Cr)","d":[24509,25320,26459,26400,29361,32087,null,null],"src":"AMFI","imp":"up=good","arr":"↑G"},
+{"c":"flows","n":"Equity MF net (₹ Cr)","d":[41887,35943,41156,29303,25923,40450,null,null],"src":"AMFI","imp":"up=good","arr":"↑G"},
+{"c":"flows","n":"FX Reserves ($ bn · end-period)","d":[688,684,676,636,669,687,698.49,690.69],"src":"RBI weekly","imp":"up=good","arr":"↑G"},
+{"c":"prices","n":"CPI inflation (% YoY · provisional)","d":[0.25,0.71,1.33,2.75,3.21,3.40,null,null],"src":"MoSPI","imp":"up=bad","arr":"↑B"},
+{"c":"prices","n":"Core Inflation (% YoY)","d":[4.33,4.25,4.61,null,3.40,3.40,null,null],"src":"MoSPI derived","imp":"up=bad","arr":"↑B"},
+{"c":"prices","n":"WPI (% YoY · provisional)","d":[-1.21,-0.32,0.83,1.68,2.13,3.88,null,null],"src":"DPIIT/OEA","imp":"up=bad","arr":"↑B"},
+{"c":"prices","n":"Brent Crude avg ($/bbl)","d":[73,71,74,78,72,95,null,108.17],"src":"ICE futures","imp":"up=bad","arr":"↑B"},
+{"c":"prices","n":"INR / USD (avg)","d":[84.4,84.5,85.6,86.6,87.5,92.8,null,94.91],"src":"RBI ref","imp":"up=bad","arr":"↑B"},
+{"c":"prices","n":"Petrol Mumbai (₹/L)","d":[103.4,103.4,103.4,103.4,103.4,103.5,null,103.54],"src":"PPAC / IOC","imp":"up=bad","arr":"↑B"},
+{"c":"payments","n":"UPI transactions (bn)","d":[20.6,18.0,20.5,21.70,20.39,22.64,null,22.35],"src":"NPCI/media","imp":"up=good","arr":"↑G"},
+{"c":"payments","n":"UPI value (₹ L Cr)","d":[25.0,24.7,25.5,25.5,26.84,29.53,null,29.03],"src":"NPCI/media","imp":"up=good","arr":"↑G"}
+]}
+</script>
+
+<script type="application/json" id="d-mkt-charts">
+{"months":["Oct-25","Nov-25","Dec-25","Jan-26","Feb-26","Mar-26","Apr-26"],
+"fii":[-2347,-17500,-34350,-41435,22615,-114000,-70135],
+"dii":[52794,77084,79620,69221,38423,128000,51063],
+"cpi":[0.25,0.71,1.33,2.75,3.21,3.40,null],
+"wpi":[-1.21,-0.32,0.83,1.68,2.13,3.88,null],
+"pmi_m":[59.2,56.6,55.0,55.4,56.9,53.9,54.7],
+"pmi_s":[58.9,59.8,58.0,58.5,58.1,57.5,58.8],
+"pmi_c":[59.4,59.6,58.6,58.7,57.8,57.0,58.2]}
+</script>
+
+<script type="application/json" id="d-global">
+{"rows":[
+{"country":"India","gdp":7.82,"period":"Q3 FY26 (Oct-Dec 2025)","cpi":3.40,"cpi_period":"Mar 2026","note":"Real, base 2022-23"},
+{"country":"China","gdp":5.4,"period":"CY2025 est","cpi":0.7,"cpi_period":"Mar 2026","note":"NBS / IMF WEO Apr 2026"},
+{"country":"USA","gdp":2.0,"period":"CY2025 est","cpi":2.4,"cpi_period":"Mar 2026","note":"BEA / BLS / IMF WEO"},
+{"country":"Eurozone","gdp":1.1,"period":"CY2025 est","cpi":2.0,"cpi_period":"Mar 2026","note":"Eurostat / ECB / IMF WEO"},
+{"country":"UK","gdp":1.3,"period":"CY2025 est","cpi":2.6,"cpi_period":"Mar 2026","note":"ONS / IMF WEO"},
+{"country":"Japan","gdp":0.9,"period":"CY2025 est","cpi":2.7,"cpi_period":"Mar 2026","note":"Cabinet Office / IMF WEO"},
+{"country":"Brazil","gdp":2.6,"period":"CY2025 est","cpi":4.5,"cpi_period":"Mar 2026","note":"IBGE / IMF WEO"}
+]}
+</script>
+
+<script type="application/json" id="d-india-nominal">
+{"rows":[
+{"fy":"FY16","mospi":137.64,"rbi":137.64,"wb_usd":2103,"imf_usd":2103,"nom_growth":10.5,"real_growth":8.0,"status":"Final · 1st Revised","base":"2011-12","note":"Pre-rebase old series"},
+{"fy":"FY17","mospi":153.92,"rbi":153.92,"wb_usd":2295,"imf_usd":2295,"nom_growth":11.8,"real_growth":8.3,"status":"Final · 1st Revised","base":"2011-12","note":"Demonetisation Nov 2016"},
+{"fy":"FY18","mospi":170.95,"rbi":170.95,"wb_usd":2653,"imf_usd":2700,"nom_growth":11.1,"real_growth":6.8,"status":"Final · 1st Revised","base":"2011-12","note":"GST rollout Jul 2017"},
+{"fy":"FY19","mospi":189.71,"rbi":189.71,"wb_usd":2701,"imf_usd":2840,"nom_growth":10.9,"real_growth":6.5,"status":"Final · 1st Revised","base":"2011-12","note":""},
+{"fy":"FY20","mospi":201.03,"rbi":201.03,"wb_usd":2675,"imf_usd":2700,"nom_growth":6.0,"real_growth":3.9,"status":"Final · 1st Revised","base":"2011-12","note":"Pre-COVID slowdown"},
+{"fy":"FY21","mospi":198.30,"rbi":198.30,"wb_usd":2668,"imf_usd":2670,"nom_growth":-1.4,"real_growth":-5.8,"status":"Final · 1st Revised","base":"2011-12","note":"COVID lockdown contraction"},
+{"fy":"FY22","mospi":234.71,"rbi":234.71,"wb_usd":3150,"imf_usd":3170,"nom_growth":18.4,"real_growth":9.7,"status":"Final · 1st Revised","base":"2011-12","note":"Post-COVID rebound"},
+{"fy":"FY23","mospi":272.41,"rbi":272.41,"wb_usd":3386,"imf_usd":3550,"nom_growth":16.1,"real_growth":7.6,"status":"Final · 2nd Revised","base":"2011-12","note":""},
+{"fy":"FY24","mospi":301.23,"rbi":301.23,"wb_usd":3567,"imf_usd":3730,"nom_growth":10.6,"real_growth":9.2,"status":"Final · 1st Revised","base":"2022-23 (rebase)","note":"NEW base series begins"},
+{"fy":"FY25","mospi":331.03,"rbi":318.07,"wb_usd":3915,"imf_usd":3940,"nom_growth":9.9,"real_growth":7.0,"status":"Provisional · MoSPI new base 2022-23","base":"2022-23","note":"₹331 L Cr new base · ₹318 L Cr old base"},
+{"fy":"FY26","mospi":345.47,"rbi":null,"wb_usd":4080,"imf_usd":4180,"nom_growth":9.3,"real_growth":7.6,"status":"Advance Estimate · MoSPI Jan 2026","base":"2022-23","note":"Provisional revises 29 May 2026"}
+]}
+</script>
+
+<script type="application/json" id="d-rev">
+{"rows":[
+{"ind":"GDP series rebase","old":"Base 2011-12","new":"Base 2022-23","released":"27 Feb 2026","impact":"FY26 estimate revised UP from 7.4% to 7.6%","note":"Series-level rebase, not point revision"},
+{"ind":"IIP series rebase","old":"Base 2011-12","new":"Base 2022-23 (effective 28 May 2026)","released":"upcoming","impact":"First release uses new base","note":"Apr 2026 IIP first NEW-base print"},
+{"ind":"CPI Feb 2026","old":"3.21% provisional","new":"awaiting final","released":"15 Mar release","impact":"Pending","note":"PIB marks provisional"},
+{"ind":"WPI Feb 2026","old":"2.13% provisional","new":"awaiting final","released":"14 Mar release","impact":"Pending","note":"OEA standard 2-month finalization"},
+{"ind":"IIP Jan 2026","old":"5.0% provisional","new":"5.1% (Quick estimate)","released":"28 Apr 2026","impact":"+0.1 pp","note":"Quick-estimate revision"},
+{"ind":"FX wk-24 Apr","old":"$698.49 bn (1 May)","new":"final unchanged (8 May)","released":"8 May 2026","impact":"none","note":"Cross-checked"}
+]}
+</script>
+
+<script type="application/json" id="d-cal">
+{"rows":[
+{"date":"13 Apr","day":"","name":"CPI Mar 2026 (Base 2024=100)","status":"Released","print":"+3.40% YoY · MoSPI / PIB · provisional · base 2024=100 · state & item-wise on eSankhyiki"},
+{"date":"15 Apr","day":"Wed","name":"WPI Mar 2026","status":"Released","print":"+3.88% · DPIIT/OEA · provisional · 3-yr high"},
+{"date":"15 Apr","day":"Wed","name":"PLFS Monthly Mar (UR)","status":"Released","print":"5.1% · ▲ +0.2 pp · urban 6.8% / rural 4.3%"},
+{"date":"15 Apr","day":"Wed","name":"Trade balance Mar","status":"Released","print":"-$20.67 bn · 9-mo low"},
+{"date":"17 Apr","day":"Fri","name":"FX reserves wk-17 Apr","status":"Released","print":"$703.30 bn"},
+{"date":"20 Apr","day":"Mon","name":"Eight Core Mar","status":"Released","print":"−0.4% · 19-mo low · fert -24.6%"},
+{"date":"23 Apr","day":"","name":"Flash PMI Apr","status":"Released","print":"FLASH: Mfg 55.9 · Svc 57.9 · Comp 58.3 (preliminary)"},
+{"date":"25 Apr","day":"Sat","name":"Peak power record","status":"Released","print":"256.1 GW · 15:38 hrs · met without shortage"},
+{"date":"28 Apr","day":"Tue","name":"IIP Mar 2026","status":"Released","print":"+4.1% (vs Feb +5.2%) · MoSPI · provisional"},
+{"date":"28 Apr","day":"Tue","name":"ASUSE Q4 (Jan-Mar)","status":"Delayed","print":"Press release pending · check eSankhyiki"},
+{"date":"30 Apr","day":"Wed","name":"Sensex/Nifty Apr close","status":"Released","print":"Sensex 76,914 · Nifty 23,998 · April +4.5% mo"},
+{"date":"01 May","day":"","name":"GST Apr 2026 · CBIC","status":"Released","print":"₹2.43 L Cr / ₹2,42,702 cr · +8.7% YoY · PROVISIONAL (CBIC: actuals may slightly vary after finalisation) · Source: GST Portal · CBIC press · PIB"},
+{"date":"01 May","day":"Fri","name":"FX reserves wk-24 Apr","status":"Released","print":"$698.49 bn · -$4.82 bn WoW"},
+{"date":"02 May","day":"Sat","name":"NPCI UPI Apr (via media)","status":"Released","print":"22.35 bn / ₹29.03 L Cr · NPCI via media"},
+{"date":"02 May","day":"","name":"PMI Mfg Apr FINAL","status":"Released","print":"54.7 FINAL · revised DOWN from 55.9 flash · S&P Global / HSBC official PMI release"},
+{"date":"06 May","day":"","name":"PMI Svc + Composite Apr FINAL","status":"Released","print":"Svc 58.8 · Comp 58.2 FINAL · S&P Global / HSBC"},
+{"date":"02 May","day":"Sat","name":"NSDL FPI Apr","status":"Released","print":"-₹60,847 cr · FY26 cum -₹1.92 L Cr"},
+{"date":"08 May","day":"Fri","name":"FX reserves wk-1 May","status":"Released","print":"$690.69 bn · -$7.79 bn WoW · gold -$5.02 bn"},
+{"date":"~9 May","day":"Sat","name":"Bank credit fn-30 Apr","status":"Upcoming","print":"prior +14.88%"},
+{"date":"12 May","day":"Mon","name":"CPI Apr 2026","status":"Upcoming","print":"ICRA expects >4%"},
+{"date":"14 May","day":"Wed","name":"WPI Apr 2026","status":"Upcoming","print":"-"},
+{"date":"16 May","day":"Fri","name":"FX reserves wk-8 May","status":"Upcoming","print":"-"},
+{"date":"~25 May","day":"Mon","name":"PLFS Monthly Apr","status":"Upcoming","print":"-"},
+{"date":"28 May","day":"Thu","name":"IIP Apr · NEW base 2022-23","status":"Upcoming","print":"first release on new base"},
+{"date":"29 May","day":"Fri","name":"GDP Q4 FY26 + FY26 prov.","status":"Upcoming","print":"RBI proj FY26 7.6%"},
+{"date":"31 May","day":"Sun","name":"Eight Core Apr","status":"Upcoming","print":"-"}
+]}
+</script>
+
+<script type="application/json" id="d-conf">
+{"rows":[
+{"key":"CPI YoY","src":"MoSPI eSankhyiki + PIB","fetch":"ok","fresh":"Mar 2026 prov · API lags to Dec 2025","next":"12 May 2026","fb":"3.40% Mar","conf":"high","flag":"lag"},
+{"key":"WPI YoY","src":"MoSPI MCP + DPIIT/OEA","fetch":"ok","fresh":"Mar 2026 prov · API lags","next":"14 May 2026","fb":"3.88% Mar","conf":"high","flag":"lag"},
+{"key":"IIP General","src":"MoSPI MCP + PIB","fetch":"ok","fresh":"Mar 2026 prov · API lags","next":"28 May 2026 (NEW base)","fb":"4.1% Mar","conf":"high","flag":"lag"},
+{"key":"GDP NAS","src":"MoSPI NAS MCP","fetch":"ok","fresh":"Q3 FY26 prov","next":"29 May 2026","fb":"7.82% Q3","conf":"high","flag":"ok"},
+{"key":"PLFS UR","src":"MoSPI PLFS MCP","fetch":"ok","fresh":"2025 final · 2026 from PIB","next":"~25 May 2026","fb":"5.1% Mar","conf":"high","flag":"ok"},
+{"key":"FX reserves","src":"RBI weekly bulletin","fetch":"manual","fresh":"wk-1 May 2026 final","next":"~16 May 2026","fb":"$690.69 bn","conf":"high","flag":"ok"},
+{"key":"Core ICI","src":"DPIIT/OEA","fetch":"manual","fresh":"Mar 2026 prov","next":"31 May 2026","fb":"-0.4% Mar","conf":"high","flag":"ok"},
+{"key":"GST CBIC","src":"CBIC press / PIB","fetch":"manual","fresh":"Apr 2026 final","next":"01 Jun 2026","fb":"₹2.43L Cr","conf":"high","flag":"ok"},
+{"key":"NPCI UPI","src":"NPCI via media","fetch":"manual","fresh":"Apr 2026 prov","next":"~7 Jun 2026","fb":"22.35 bn / ₹29.03 L Cr","conf":"medium","flag":"warn"},
+{"key":"NSE FII/DII","src":"NSE daily aggregate","fetch":"manual","fresh":"Apr 2026 final","next":"daily 06:00 IST","fb":"FII -₹70,135 / DII +₹51,063","conf":"high","flag":"ok"},
+{"key":"NSDL FPI","src":"NSDL monthly","fetch":"manual","fresh":"Apr 2026 final","next":"~5 Jun 2026","fb":"-₹60,847 cr","conf":"high","flag":"ok"},
+{"key":"S&P PMI","src":"S&P Global / HSBC official PMI release","fetch":"manual","fresh":"Apr 2026 FINAL · all 3 sub-indices confirmed","next":"~5 Jun 2026 (May flash 23 May)","fb":"Mfg 54.7 · Svc 58.8 · Comp 58.2 (all FINAL · revised from flash)","conf":"high","flag":"ok"},
+{"key":"Brent ICE","src":"ICE futures","fetch":"manual","fresh":"1 May close (carried)","next":"daily","fb":"$108.17 (web validation deferred)","conf":"low","flag":"warn"},
+{"key":"INR/USD","src":"RBI ref rate","fetch":"manual","fresh":"30 Apr close (carried)","next":"daily","fb":"94.91 vs Deccan Herald 93.51 (1 src · A26 not met)","conf":"low","flag":"warn"},
+{"key":"10Y G-Sec","src":"RBI/CCIL","fetch":"manual","fresh":"30 Apr close (carried)","next":"daily","fb":"7.02% (web validation deferred)","conf":"low","flag":"warn"},
+{"key":"Peak Power","src":"NLDC / PIB","fetch":"manual","fresh":"25 Apr 256.1 GW (carried · 15-day stale)","next":"daily","fb":"256.1 GW","conf":"low","flag":"warn"},
+{"key":"RBI Liquidity","src":"RBI daily money mkt ops","fetch":"manual","fresh":"17 Apr context (23-day stale)","next":"daily","fb":"+₹4.09 L Cr","conf":"low","flag":"warn"},
+{"key":"Naukri JobSpeak","src":"Info Edge","fetch":"manual","fresh":"Apr 2026 index","next":"~5 Jun 2026","fb":"3045","conf":"medium","flag":"ok"}
+]}
+</script>
+
+<script type="application/json" id="d-risk">
+{"rows":[
+{"flag":"warn","ind":"INR/USD value conflict","desc":"Prior 94.91 (30 Apr) vs Deccan Herald 93.51 (rebound) — only 1 source for newer · A26 ≥2 floor not met. Held at 94.91 with both surfaced."},
+{"flag":"lag","ind":"MoSPI MCP lags PIB","desc":"eSankhyiki API for CPI/WPI/IIP returns latest = Dec 2025; 2026 prints come from PIB. Fetch status ≠ Data freshness (A27)."},
+{"flag":"warn","ind":"CPI Personal Care +28.16% YoY","desc":"Driven by gold/jewellery price spike. Real but transitory. Headline CPI 3.40% does not capture full gold pass-through."},
+{"flag":"warn","ind":"IIP rebase (28 May)","desc":"Apr 2026 IIP will be first release on NEW base 2022-23 — values across the break NOT directly comparable to old 2011-12."},
+{"flag":"warn","ind":"GDP rebase already in effect","desc":"FY26 estimates use new 2022-23 base. Pre-FY24 historical comparisons need adjustment."},
+{"flag":"lag","ind":"FX weekly delay (last cycle)","desc":"RBI delayed wk-1 May release by 1 day to 8 May (1 May was Maharashtra Day public holiday)."},
+{"flag":"warn","ind":"Core ICI -0.4% (19-mo low)","desc":"Driven by Fertilizers -24.6% — likely subsidy-disbursement timing. Treat with caution; not a clean industrial signal."},
+{"flag":"warn","ind":"NSE FII vs NSDL FPI confusion","desc":"NSE FII cash and NSDL FPI are DIFFERENT datasets (cash market vs custodian holdings). Never combine for absorption ratios. DII absorption % is NSE-vs-NSE only."},
+{"flag":"warn","ind":"UPI direct hook not live","desc":"NPCI press table not yet wired in. April 22.35 bn / ₹29.03 L Cr is via media reports citing NPCI."},
+{"flag":"warn","ind":"5 high-freq fields carry-over","desc":"Brent close, INR/USD, 10Y yield, peak power 256.1 GW, RBI liquidity were not re-validated this cycle (web search quota exhausted at batch 10/20). Marked confidence:low. Refresh next cycle."}
+]}
+</script>
+
+<script type="application/json" id="d-changes">
+{"rows":[
+{"ind":"FX wk-1 May released","from":"$698.49 bn (wk-24 Apr)","to":"<b>$690.69 bn</b> (wk-1 May)","dir":"down","note":"-$7.79 bn WoW · gold -$5.02 bn · 8 May RBI release · sharpest weekly fall in current series"},
+{"ind":"PMI Mfg Apr · CORRECTED","from":"shown as 55.9 final (was incorrect)","to":"<b>54.7 FINAL</b> · revised DOWN from 55.9 flash","dir":"down","note":"Per S&P Global / HSBC official PMI release · prior dashboard build wrongly carried flash as final"},
+{"ind":"PMI Svc + Comp Apr · CORRECTED","from":"shown as 57.9 / 58.3 flash","to":"<b>Svc 58.8 / Comp 58.2 FINAL</b>","dir":"up","note":"Final >flash for services (revised UP); composite revised slightly DOWN"},
+{"ind":"GST Apr · CORRECTED status","from":"shown as 'final'","to":"<b>₹2.43 L Cr · PROVISIONAL</b>","dir":"up","note":"+8.7% YoY · imports drove +25.8% · CBIC says 'actuals may slightly vary after finalisation' · Source: GST Portal · CBIC · PIB"},
+{"ind":"UPI Apr · CORRECTED narrative","from":"shown as 'fresh records'","to":"<b>22.35 bn / ₹29.03 L Cr · SOFTENED vs Mar</b>","dir":"down","note":"April monthly volume + value LOWER than Mar 2026 (22.64 bn / ₹29.53 L Cr) · Daily avg improved (745 mn vs 730 mn Mar) but monthly print is NOT a fresh record · Source: NPCI official monthly"},
+{"ind":"NSDL FPI Apr released","from":"awaited","to":"<b>-₹60,847 cr</b>","dir":"down","note":"FY26 cum outflows -₹1.92 L Cr · separate from NSE FII cash"},
+{"ind":"CPI / WPI / IIP / GDP / Core / UR","from":"unchanged","to":"no new release this week","dir":"flat","note":"Awaiting next windows (12-31 May)"},
+{"ind":"Web search quota","from":"OK","to":"exhausted at batch 10/20","dir":"down","note":"5 high-freq fields could not be re-validated · marked confidence:low"}
+]}
+</script>
+
+<script type="application/json" id="d-intp">
+{"rows":[
+{"cat":"Productivity Signal","ind":"IIP Mar +4.1%","what":"Decelerated from 5.2% Feb but positive · 5-mo low.","why":"Manufacturing slowed; mining still weak; electricity stable. Eight-Core -0.4% Mar warned this. Productivity proxy: positive but losing momentum.","impact":"neu"},
+{"cat":"Demand Signal","ind":"GST · UPI · vehicle · April mo strong","what":"GST Apr ₹2.43 L Cr +8.7% YoY (record). UPI Apr 22.35 bn (+25%) / ₹29.03 L Cr (+21% YoY).","why":"Consumption strong despite oil/INR shock. UPI daily avg jumped to 745 mn. GST imports +25.8% YoY confirms supply-chain absorbing oil bill.","impact":"good"},
+{"cat":"Inflation / Cost Signal","ind":"CPI 3.40% · WPI 3.88% · Brent $120+","what":"WPI jumped 2.13% → 3.88% on +8.77% mineral oils. CPI Apr likely >4% (ICRA).","why":"Easy disinflation phase ending. RBI 4% target under pressure. Brent spike to $120+ feeds through with 6-8 wk lag. Airline ATF and edible oils worst hit.","impact":"bad"},
+{"cat":"Labour Signal","ind":"UR 5.1% Mar · Naukri 3045 · PMI jobs","what":"UR rose 0.3 pp Feb→Mar. Naukri private hiring index recovered to 3045. Apr PMI flash showed jobs at 10-mo high.","why":"Mixed: official UR softer but private indices firm. Job creation in services + IT post Q4 results.","impact":"neu"},
+{"cat":"Liquidity / Market Signal","ind":"FX -$7.79 bn · 10Y 7.02% · INR 94.91","what":"FX reserves fell $7.79 bn WoW (sharpest fall). RBI did ₹2 trn VRRR. Yields rose to 7.02%. INR closed 94.91 with intraday low 95.33.","why":"RBI defending INR via FX intervention drains reserves. Surplus liquidity + rising yields = curve steepening. Equity FIIs net sellers.","impact":"bad"},
+{"cat":"Second-Order Effects","ind":"Energy → Trade chain","what":"Hormuz tension → Brent $120+ → INR weakens → import bill widens → trade deficit risks → RBI sells dollars → FX reserves fall → liquidity tightens despite surplus optics.","why":"Each link compounds. Watch CAD prints in next GDP release. CPI Apr (12 May) is next test.","impact":"bad"},
+{"cat":"What changed (last week)","ind":"Snapshot 3 May → 10 May","what":"FX reserves stepped down $698.49 bn → $690.69 bn (-$7.79 bn). PMI Mfg Apr promoted from flash to final at 55.9. No new monthly prints.","why":"FX is the single material weekly delta. April monthlies were already finalized last cycle. Next data wave starts 12 May with CPI Apr.","impact":"neu"}
+]}
+</script>
+
+<script type="application/json" id="d-tk-bot">
+{"rows":[
+{"cls":"bad","lbl":"External pressure","ttl":"FX reserves -$7.79 bn WoW","desc":"Sharpest weekly fall in current series. Gold -$5.02 bn + FCA -$2.80 bn. RBI defending INR via dollar sales."},
+{"cls":"good","lbl":"Domestic demand","ttl":"GST Apr ₹2.43 L Cr · UPI 22.35 bn","desc":"Record GST (+8.7% YoY); UPI volume +25% YoY · Daily avg 745 mn. Consumption holding up despite oil shock."},
+{"cls":"neu","lbl":"Inflation","ttl":"CPI 3.40% · WPI 3.88% (3-yr high)","desc":"WPI mineral oils +8.77%. ICRA expects CPI Apr >4%. RBI 4% target under pressure."},
+{"cls":"neu","lbl":"Output","ttl":"IIP +4.1% Mar (5-mo low) · GDP Q3 FY26 +7.82%","desc":"Manufacturing decelerating but services + construction holding. Q4 GDP due 29 May."},
+{"cls":"bad","lbl":"Equity flows","ttl":"FII -₹70,135 cr · DII +₹51,063 cr (~73%) · NSDL FPI -₹60,847 cr","desc":"FIIs sustained net sellers. DII NSE absorbing most flow (NSE-vs-NSE)."}
+]}
+</script>
+
+<!-- Chart.js v4 (UMD) -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.0/dist/chart.umd.js" integrity="sha384-iU8HYtnGQ8Cy4zl7gbNMOhsDTTKX02BTXptVP/vqAWIaTfM7isw76iyZCsjL2eVi" crossorigin="anonymous"></script>
+
+<script>
+(function(){
+  "use strict";
+  const $ = id => document.getElementById(id);
+  const j = id => JSON.parse($(id).textContent);
+
+  // THEME / PRINT
+  $("btnTheme").onclick = () => {
+    const cur = document.documentElement.getAttribute("data-theme");
+    const nxt = cur === "dark" ? "light" : "dark";
+    document.documentElement.setAttribute("data-theme", nxt);
+    $("btnTheme").textContent = nxt === "dark" ? "☀ Light" : "☾ Dark";
+    if (window.__charts) Object.values(window.__charts).forEach(c => { try { c.update(); } catch(e){} });
+  };
+  $("btnPrint").onclick = () => window.print();
+
+  // 1. SNAP
+  (function(){const d=j("d-snap");$("snapStrip").innerHTML=d.rows.map(r=>`<div class="snap"><div class="lbl">${r.l}</div><div class="v">${r.v}</div><div class="dt ${r.c}">${r.d}</div></div>`).join("");})();
+
+  // 2. SUMMARY TABLE
+  function num(v){return v===null||v===undefined?"—":v;}
+  function fmtDelta(d,u){if(d===null||d===undefined)return "<span class='muted'>—</span>";const cls=d>0?"pos":d<0?"neg":"muted";const arr=d>0?"▲":d<0?"▼":"■";const sign=d>0?"+":"";return `<span class="${cls}">${arr} ${sign}${typeof d==='number'?d.toFixed(2):d} ${u}</span>`;}
+  function statusChip(s){const m={Final:"final",Provisional:"provisional",Flash:"flash",Estimated:"estimated",Revised:"revised",Stale:"stale"};return `<span class="chip ${m[s]||''}">${s}</span>`;}
+  function confChip(c){const m={high:"final",medium:"flash",low:"stale"};return `<span class="chip ${m[c]||''}">${c}</span>`;}
+  (function(){const d=j("d-summary");$("tbl-summary").querySelector("tbody").innerHTML=d.rows.map(r=>`<tr><td>${r.name}</td><td>${num(r.latest)}</td><td class="muted">${r.unit}</td><td>${r.period}</td><td>${statusChip(r.status)}</td><td class="muted">${num(r.prior)}</td><td>${fmtDelta(r.delta,r.delta_unit)}</td><td class="muted">${r.source}</td><td class="muted">${r.updated}</td><td>${confChip(r.conf)}</td><td class="muted">${r.next}</td></tr>`).join("");})();
+
+  // 4. PULSE 6-CARD
+  (function(){const d=j("d-pulse");$("pulseGrid").innerHTML=d.rows.map(r=>{const dCls=r.delta.includes("▲")?"up":r.delta.includes("▼")?"down":"flat";const impCls="imp-"+(r.impact==="bad"?"bad":r.impact==="good"?"good":"neu");return `<div class="kpi ${impCls}"><span class="label">${r.label}</span><span class="value">${r.value}</span><span class="delta-pill ${dCls}" style="background:var(--${dCls==='up'?'pos':dCls==='down'?'neg':'neu'}-soft);color:var(--${dCls==='up'?'pos':dCls==='down'?'neg':'text-muted'})">${r.delta}</span><span class="meta-line">${r.src} · ${r.layer} · <span class="chip ${r.status}">${r.status}</span> conf:${r.conf}</span></div>`;}).join("");})();
+
+  // CHART HELPERS
+  const tcol=()=>getComputedStyle(document.documentElement).getPropertyValue("--text-muted").trim()||"#666";
+  const gcol=()=>getComputedStyle(document.documentElement).getPropertyValue("--border").trim()||"#ddd";
+  window.__charts={};
+  function makeLine(id,labels,values,label,unit,color){const ctx=$(id);if(!ctx||typeof Chart==="undefined")return;if(window.__charts[id])window.__charts[id].destroy();window.__charts[id]=new Chart(ctx,{type:"line",data:{labels,datasets:[{label,data:values,borderColor:color,backgroundColor:color+"22",fill:true,tension:0.25,pointRadius:3,borderWidth:2}]},options:{responsive:true,maintainAspectRatio:false,animation:false,plugins:{legend:{labels:{color:tcol(),font:{size:10}}}},scales:{x:{ticks:{color:tcol(),font:{size:9}},grid:{color:gcol()}},y:{ticks:{color:tcol(),font:{size:9},callback:v=>v+" "+unit},grid:{color:gcol()}}}}});}
+  function makeMulti(id,labels,datasets,opts){opts=opts||{};const ctx=$(id);if(!ctx||typeof Chart==="undefined")return;if(window.__charts[id])window.__charts[id].destroy();window.__charts[id]=new Chart(ctx,{type:opts.type||"line",data:{labels,datasets},options:{responsive:true,maintainAspectRatio:false,animation:false,plugins:{legend:{labels:{color:tcol(),font:{size:10}}}},scales:{x:{ticks:{color:tcol(),font:{size:9}},grid:{color:gcol()}},y:Object.assign({ticks:{color:tcol(),font:{size:9}},grid:{color:gcol()}},opts.y||{})}}});}
+
+  // 5. TREND CHARTS
+  (function(){const d=j("d-cpi-trend");makeLine("ch-cpi",d.labels,d.values,"CPI YoY %","%","#1d4ed8");})();
+  (function(){const d=j("d-iip-trend");makeLine("ch-iip",d.labels,d.values,"IIP YoY %","%","#0f5132");})();
+  (function(){const d=j("d-gdp-trend");makeLine("ch-gdp",d.labels,d.values,"Real GDP YoY %","%","#854d0e");})();
+  (function(){const d=j("d-fx-trend");makeLine("ch-fx",d.labels,d.values,"FX bn USD","bn","#991b1b");})();
+
+  // 6. IIP HEATMAP — 6-month time series
+  function heatColor(v){if(v===null||v===undefined||isNaN(v))return"var(--surface-2)";const t=Math.max(-15,Math.min(15,v));if(t>=10)return"#15803d";if(t>=2)return"#a8db8f";if(t>=-2)return"#fef3c7";if(t>=-10)return"#fed7d7";return"#7f1d1d";}
+  (function(){const d=j("d-iip-heat");let h='<thead><tr><th class="row-label">Sub-sector (NIC 2-digit)</th>';d.months.forEach(m=>h+=`<th class="month">${m}</th>`);h+='</tr></thead><tbody>';d.rows.forEach(r=>{h+=`<tr><td class="row-label">${r.name}</td>`;r.d.forEach(v=>{if(v===null||v===undefined){h+=`<td class="cell empty">—</td>`;}else{const col=heatColor(v);const sign=v>0?"+":"";h+=`<td class="cell" style="background:${col}">${sign}${v.toFixed(1)}</td>`;}});h+='</tr>';});h+='</tbody>';$("hmIIP").innerHTML=h;})();
+
+  // 7. CORE 8 INDUSTRIES HEATMAP
+  function coreColor(v){if(v===null||isNaN(v))return"var(--surface-2)";const t=Math.max(-25,Math.min(15,v));const r=(t+25)/40;if(r<0.25)return"#ea9487";if(r<0.40)return"#f5d8d1";if(r<0.52)return"#ece6d7";if(r<0.65)return"#d7ebd7";return"#8fc892";}
+  (function(){const d=j("d-core");let h='<thead><tr><th class="row-label">Sector</th>';d.months.forEach(m=>h+=`<th class="month">${m}</th>`);h+='</tr></thead><tbody>';d.rows.forEach(r=>{h+=`<tr><td class="row-label">${r.n} <span style="color:var(--text-muted);font-weight:400">w ${r.w}</span></td>`;r.d.forEach(v=>{const bg=coreColor(v);const sg=v>0?"+":"";h+=`<td class="cell" style="background:${bg}">${sg}${v.toFixed(1)}</td>`;});h+='</tr>';});h+='</tbody>';$("coreHeat").innerHTML=h;})();
+
+  // 8. GVA HEATMAP — last 6 quarters real growth
+  (function(){const d=j("d-gva");let h='<thead><tr><th class="row-label">Industry · Real YoY %</th>';d.quarters.forEach(q=>h+=`<th class="month">${q}</th>`);h+='</tr></thead><tbody>';d.rows.forEach(r=>{h+=`<tr><td class="row-label">${r.industry}</td>`;r.d.forEach(v=>{if(v===null||v===undefined){h+=`<td class="cell empty">—</td>`;}else{const col=heatColor(v);const sign=v>0?"+":"";h+=`<td class="cell" style="background:${col}">${sign}${v.toFixed(2)}</td>`;}});h+='</tr>';});h+='</tbody>';$("hmGVA").innerHTML=h;})();
+
+  // 9. STATE CPI HEATMAP — 6-month time series (inflation-inverted: red=high CPI, green=deflation)
+  function inflationColor(v){if(v===null||v===undefined||isNaN(v))return"var(--surface-2)";const t=Math.max(-5,Math.min(10,v));if(t>=6)return"#7f1d1d";if(t>=3)return"#fed7d7";if(t>=0)return"#fef3c7";if(t>=-3)return"#a8db8f";return"#15803d";}
+  (function(){const d=j("d-state-cpi");let h='<thead><tr><th class="row-label">State / UT</th>';d.months.forEach(m=>h+=`<th class="month">${m}</th>`);h+='</tr></thead><tbody>';d.rows.forEach(r=>{const isAllIndia=r.state==="All India";const rowStyle=isAllIndia?'style="font-weight:800"':'';h+=`<tr ${rowStyle}><td class="row-label" ${isAllIndia?'style="background:var(--accent-soft);color:var(--accent)"':''}>${r.state}${isAllIndia?' ★':''}</td>`;r.d.forEach(v=>{if(v===null||v===undefined){h+=`<td class="cell empty">—</td>`;}else{const col=inflationColor(v);const sign=v>0?"+":"";h+=`<td class="cell" style="background:${col}">${sign}${v.toFixed(2)}</td>`;}});h+='</tr>';});h+='</tbody>';$("hmStateCPI").innerHTML=h;})();
+
+  // 10. MEGA HEATMAP — per-row min-max with impact-aware direction
+  function fmtMega(v){if(v===null||v===undefined)return"—";if(Math.abs(v)>=10000)return v.toLocaleString("en-IN",{maximumFractionDigits:0});if(Math.abs(v)>=100)return v.toFixed(1);return v.toFixed(2);}
+  function megaHeatColor(v, min, max, imp){
+    if(v===null||v===undefined||isNaN(v)) return "transparent";
+    if(imp==="neutral") return "#f5f5f4";
+    if(min===max) return "#fefce8";
+    let pos = (v - min) / (max - min);
+    if(imp==="up=bad") pos = 1 - pos;
+    // Soft pastel palette matching screenshot
+    if(pos >= 0.80) return "#86d99c";
+    if(pos >= 0.60) return "#bce5c4";
+    if(pos >= 0.40) return "#e7f3eb";
+    if(pos >= 0.20) return "#fcd5d2";
+    return "#f4a4a3";
+  }
+  function megaTextColor(v, min, max){
+    // Soft palette has enough contrast for dark text everywhere
+    return "#1a1d24";
+  }
+  (function(){
+    const d = j("d-mega");
+    let h = '<thead><tr><th class="row-label">Indicator <span style="color:var(--text-muted);font-weight:400;font-size:9px">(↑G/↑B/≈)</span></th>';
+    d.months.forEach(m => h += `<th class="month">${m}</th>`);
+    h += '<th class="month">Source</th></tr></thead><tbody>';
+    d.rows.forEach(r => {
+      const vals = r.d.filter(x => x !== null && x !== undefined && !isNaN(x));
+      const min = vals.length ? Math.min(...vals) : 0;
+      const max = vals.length ? Math.max(...vals) : 0;
+      const arr = r.arr || (r.imp === "up=bad" ? "↑B" : r.imp === "neutral" ? "≈" : "↑G");
+      const arrColor = r.imp === "up=bad" ? "var(--neg)" : r.imp === "neutral" ? "var(--text-muted)" : "var(--pos)";
+      h += `<tr><td class="row-label">${r.n} <span style="color:${arrColor};font-weight:700;font-size:9px;margin-left:4px">${arr}</span></td>`;
+      r.d.forEach(v => {
+        if(v===null||v===undefined){
+          h += `<td class="cell empty">—</td>`;
+        } else {
+          const bg = megaHeatColor(v, min, max, r.imp);
+          const fg = megaTextColor(v, min, max);
+          h += `<td class="cell" style="background:${bg};color:${fg}">${fmtMega(v)}</td>`;
+        }
+      });
+      h += `<td class="cell" style="background:var(--surface-2);color:var(--text-muted);font-weight:400;font-size:9px;text-align:left;padding-left:6px">${r.src || ""}</td></tr>`;
+    });
+    h += '</tbody>';
+    $("hmMega").innerHTML = h;
+  })();
+
+  // 11. MARKETS CHARTS
+  (function(){const d=j("d-mkt-charts");
+    makeMulti("flowChart",d.months,[{label:"FII",data:d.fii,backgroundColor:"rgba(153,27,27,0.7)"},{label:"DII",data:d.dii,backgroundColor:"rgba(15,81,50,0.7)"}],{type:"bar",y:{ticks:{color:tcol(),font:{size:9},callback:v=>v/1000+"k"}}});
+    makeMulti("infChart",d.months,[{label:"CPI %",data:d.cpi,borderColor:"#1d4ed8",backgroundColor:"rgba(29,78,216,0.1)",fill:true,tension:0.3,borderWidth:2,pointRadius:3},{label:"WPI %",data:d.wpi,borderColor:"#854d0e",fill:false,tension:0.3,borderWidth:2,pointRadius:3}]);
+    makeMulti("pmiChart",d.months,[{label:"Mfg",data:d.pmi_m,borderColor:"#15803d",borderWidth:2,fill:false,tension:0.3,pointRadius:3},{label:"Services",data:d.pmi_s,borderColor:"#1d4ed8",borderWidth:2,fill:false,tension:0.3,pointRadius:3},{label:"Composite",data:d.pmi_c,borderColor:"#7c3aed",borderWidth:2,fill:false,tension:0.3,pointRadius:3,borderDash:[5,3]}],{y:{min:48,max:62}});
+    const fxd=j("d-fx-trend");makeLine("fxChart",fxd.labels,fxd.values,"FX bn USD","bn","#991b1b");
+  })();
+
+  // 12a. INDIA vs GLOBAL
+  (function(){const d=j("d-global");let h='<thead><tr><th>Country</th><th>Real GDP %</th><th>GDP period</th><th>CPI %</th><th>CPI period</th><th>Note</th></tr></thead><tbody>';d.rows.forEach((r,i)=>{const pin=i===0?"background:var(--accent-soft);font-weight:700":"";h+=`<tr style="${pin}"><td>${r.country}</td><td class="pos">${r.gdp.toFixed(2)}</td><td class="muted">${r.period}</td><td>${r.cpi.toFixed(2)}</td><td class="muted">${r.cpi_period}</td><td class="muted">${r.note}</td></tr>`;});h+='</tbody>';$("tbl-global").innerHTML=h;})();
+
+  // 12b. INDIA NOMINAL GDP — last 10 fiscal years cross-source
+  function nomGrowthColor(v){
+    if(v===null||v===undefined||isNaN(v)) return "var(--surface-2)";
+    if(v >= 12) return "#15803d";
+    if(v >= 8) return "#a8db8f";
+    if(v >= 0) return "#fef3c7";
+    return "#fed7d7";
+  }
+  function nomGrowthText(v){
+    if(v===null||v===undefined||isNaN(v)) return "var(--text-muted)";
+    if(v >= 12 || v < 0) return "#fff";
+    return "#08111c";
+  }
+  (function(){
+    const d = j("d-india-nominal");
+    let h = '<thead><tr><th>Fiscal Year</th><th>MoSPI ₹ L Cr</th><th>RBI Handbook ₹ L Cr</th><th>WB USD bn</th><th>IMF USD bn</th><th>Nominal YoY %</th><th>Real YoY %</th><th>Status</th><th>Base</th><th>Note</th></tr></thead><tbody>';
+    d.rows.forEach((r, i) => {
+      const isLatest = i >= d.rows.length - 2;
+      const rowStyle = isLatest ? 'background:var(--accent-soft);font-weight:700' : '';
+      const bgN = nomGrowthColor(r.nom_growth);
+      const fgN = nomGrowthText(r.nom_growth);
+      const bgR = r.real_growth >= 8 ? "#a8db8f" : r.real_growth >= 5 ? "#d1fae5" : r.real_growth >= 0 ? "#fef3c7" : "#fed7d7";
+      h += `<tr style="${rowStyle}">` +
+           `<td>${r.fy}</td>` +
+           `<td>${r.mospi !== null ? '₹' + r.mospi.toFixed(2) : '—'}</td>` +
+           `<td class="muted">${r.rbi !== null ? '₹' + r.rbi.toFixed(2) : '—'}</td>` +
+           `<td class="muted">${r.wb_usd !== null ? '$' + r.wb_usd : '—'}</td>` +
+           `<td class="muted">${r.imf_usd !== null ? '$' + r.imf_usd : '—'}</td>` +
+           `<td style="background:${bgN};color:${fgN};font-weight:700;text-align:center">${r.nom_growth !== null ? (r.nom_growth > 0 ? '+' : '') + r.nom_growth.toFixed(1) + '%' : '—'}</td>` +
+           `<td style="background:${bgR};color:#08111c;font-weight:700;text-align:center">${r.real_growth !== null ? (r.real_growth > 0 ? '+' : '') + r.real_growth.toFixed(1) + '%' : '—'}</td>` +
+           `<td><span class="chip ${r.status.includes('Final') ? 'final' : r.status.includes('Provisional') ? 'provisional' : 'estimated'}">${r.status.split('·')[0].trim()}</span></td>` +
+           `<td class="muted" style="font-size:9px">${r.base}</td>` +
+           `<td class="muted" style="font-size:9px">${r.note}</td>` +
+           `</tr>`;
+    });
+    h += '</tbody>';
+    $("tbl-india-nominal").innerHTML = h;
+  })();
+
+  // 14. REVISIONS
+  (function(){const d=j("d-rev");let h='<thead><tr><th>Indicator</th><th>Old</th><th>New</th><th>Released</th><th>Impact</th><th>Note</th></tr></thead><tbody>';d.rows.forEach(r=>{h+=`<tr><td>${r.ind}</td><td class="muted">${r.old}</td><td>${r.new}</td><td class="muted">${r.released}</td><td>${r.impact}</td><td class="muted">${r.note}</td></tr>`;});h+='</tbody>';$("tbl-rev").innerHTML=h;})();
+
+  // 15. CALENDAR — auto-generate weekday from date (never type weekday manually)
+  function autoWeekday(dateStr){
+    // dateStr like "13 Apr" or "08 May" or "~25 May" — assume year 2026
+    const cleaned = dateStr.replace(/^~/, "").trim();
+    const m = cleaned.match(/^(\d{1,2})\s+(\w+)$/);
+    if(!m) return "";
+    const day = parseInt(m[1], 10);
+    const monthName = m[2];
+    const monthIdx = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"].indexOf(monthName);
+    if(monthIdx < 0) return "";
+    const dt = new Date(2026, monthIdx, day);
+    if(isNaN(dt.getTime())) return "";
+    return ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"][dt.getDay()];
+  }
+  (function(){
+    const d = j("d-cal");
+    let h = '<thead><tr><th>Date</th><th>Day (auto)</th><th>Release</th><th>Status</th><th>Source · Print · Notes</th></tr></thead><tbody>';
+    d.rows.forEach(r => {
+      const cls = r.status === "Released" ? "pos" : r.status === "Today" ? "neg" : r.status === "Delayed" ? "muted" : "";
+      const day = autoWeekday(r.date);
+      h += `<tr><td>${r.date}</td><td class="muted">${day}</td><td>${r.name}</td><td class="${cls}">${r.status}</td><td class="muted">${r.print}</td></tr>`;
+    });
+    h += '</tbody>';
+    $("tbl-cal").innerHTML = h;
+  })();
+
+  // 16. SOURCE CONFIDENCE
+  function flagBadge(f){const m={ok:"ok",lag:"lag",warn:"warn",manual:"manual"};const t={ok:"OK",lag:"LAG",warn:"WARN",manual:"MANUAL"};return `<span class="audit-flag ${m[f]||'ok'}">${t[f]||f}</span>`;}
+  (function(){const d=j("d-conf");$("dhGrid").innerHTML=d.rows.map(r=>{const cls=r.flag==="ok"?"ok":r.flag==="warn"?"fail":r.flag==="lag"?"lag":"manual";const freshTag=r.fresh.includes("stale")||r.fresh.includes("carried")?'<span class="chip stale">'+r.fresh+'</span>':r.fresh.includes("final")?'<span class="chip final">'+r.fresh+'</span>':r.fresh.includes("prov")?'<span class="chip provisional">'+r.fresh+'</span>':'<span class="chip flash">'+r.fresh+'</span>';return `<div class="dh-card ${cls}"><div class="lbl">${r.key} ${flagBadge(r.flag)}</div><div class="src">${r.src}</div><div class="meta"><b>Fetch:</b> ${r.fetch} · <b>Conf:</b> ${r.conf}<br><b>Freshness:</b> ${freshTag}<br><b>Next:</b> ${r.next}<br><b>Current:</b> ${r.fb}</div></div>`;}).join("");})();
+
+  // 17. RISKS
+  (function(){const d=j("d-risk");let h='<thead><tr><th>Flag</th><th>Indicator / Issue</th><th>What to watch</th></tr></thead><tbody>';d.rows.forEach(r=>{h+=`<tr><td>${flagBadge(r.flag)}</td><td>${r.ind}</td><td class="muted">${r.desc}</td></tr>`;});h+='</tbody>';$("tbl-risk").innerHTML=h;})();
+
+  // 18. WHAT CHANGED
+  (function(){const d=j("d-changes");$("changeRows").innerHTML=d.rows.map(r=>{const arr=r.dir==="up"?"▲":r.dir==="down"?"▼":"—";return `<div class="ch-row"><div class="ind">${r.ind}</div><div><span class="ft">${r.from}</span> → ${r.to}<br><span class="ft" style="font-size:10px;font-style:italic">${r.note}</span></div><div class="ar ${r.dir}">${arr}</div></div>`;}).join("");})();
+
+  // 19. INTERPRETATION
+  (function(){const d=j("d-intp");$("intpGrid").innerHTML=d.rows.map(r=>{const arr=r.impact==="bad"?"▼":r.impact==="good"?"▲":"■";return `<div class="intp-row"><div class="cat">${r.cat}</div><div class="ind">${r.ind}</div><div class="what">${r.what}</div><div class="why">${r.why}</div><div class="arr ${r.impact}">${arr}</div></div>`;}).join("");})();
+
+  // 20. KEY TAKEAWAYS BOTTOM
+  (function(){const d=j("d-tk-bot");$("takeawaysBot").innerHTML=d.rows.map(r=>`<div class="tk-card ${r.cls}"><div class="lbl">${r.lbl}</div><div class="ttl">${r.ttl}</div><div class="desc">${r.desc}</div></div>`).join("");})();
+
+  // CDN fallback
+  if(typeof Chart==="undefined"){document.querySelectorAll(".chart-box .axis-note").forEach(el=>{el.innerHTML+=" · <b style='color:var(--neg)'>Chart.js CDN blocked — view tables for data</b>";});}
+})();
+</script>
+</body>
+</html>
